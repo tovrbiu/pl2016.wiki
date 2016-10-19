@@ -135,7 +135,7 @@ VAL here is a non empty sequence of a-z A-Z 0-9.
 ## Output
 
 In case of a valid Saas, you will output the processed file to standard output.
-> Note: even if the Saas file is valid, it may be that produced file is not valid CSS. You don't need to check the validity of the produced CSS. For example, the following is a legal Saas document, though it produces invalid CSS.
+> Note: even if a Saas file is valid, it may be that the produced file is not a valid CSS. You don't need to check the validity of the produced CSS. For example, the following is a legal Saas file, though it produces invalid CSS file.
 ```css
 body {
   font: 100% $font-stack;
