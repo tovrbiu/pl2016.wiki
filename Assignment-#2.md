@@ -6,7 +6,8 @@ Due November 3, 2015 at 11pm
 
 In this assignment you will write preprocessor that converts CSS to Sass. 
 
-**Background**: CSS (Cascading Style Sheets) is a style sheet language and an important technology for websites. Its purpose is to describe the visual style of HTML document. Sass extends CSS and provides additional features that don't exists in CSS, however as it cannot be used directly in websites, thus needs to be translated to a standard CSS file. The preprocessor you will write will only support processing of subset of Saas. No prior knowledge in CSS/Sass is required for this assignment.
+**Background**: CSS (Cascading Style Sheets) is a style sheet language and an important technology for websites. Its purpose is to describe the visual style of HTML document. Sass extends CSS and provides additional features that don't exists in CSS, however as it cannot be used directly in websites, thus needs to be translated to a standard CSS file. The preprocessor you will write will only support processing of subset of Saas. 
+>No prior knowledge in CSS/Sass is required for this assignment.
 
 **Goals**: The goals in this assignment:
 1. Practice flex & flex automata.
@@ -122,9 +123,71 @@ Mixin command syntax:
 @mixin NEWSS NAME WSS ( $ NAME ) WSS { CONTENT }
 
 CONTENT here is a non-empty sequence of characters, other than '}'.
-Note: you may also assume it does not contain '@' or other variable declaration other than the formal parameter to the block. In short, you don't need to check the content legality of CONTENT.
+
+>Note: you may also assume it does not contain '@' or other variable declaration other than the formal parameter to the block. In short, you don't need to check the content legality of CONTENT.
 
 Include command syntax:
 
-@include WSS NAME WSS ( WSS NAME WSS ) WSS ;
+@include WSS NAME WSS ( WSS VAL WSS ) WSS ;
 
+VAL here is a non empty sequence of a-z A-Z 0-9.
+
+## Output
+
+In case of a valid Saas, you will output the processed file to standard output.
+> Note: even if the Saas file is valid, it may be that produced file is not valid CSS. You don't need to check the validity of the produced CSS. For example, the following is a legal Saas document, though it produces invalid CSS.
+```css
+body {
+  font: 100% $font-stack;
+  color: $primary-color: #333;
+}
+```
+
+If the input contains error, only the first error is printed as follows:
+
+### Bad variable. Print: "Bad variable name"
+
+Input
+```css
+$xyz?
+```
+Output
+```
+Bad variable name
+```
+
+### Unknown command. Print: "Unknown command"
+
+Input
+```css
+@import1
+```
+Output
+```
+Unknown command
+```
+
+### Invalid VAR/IMPORT/MIXIN/INCLUDE command. Print "Invalid <COMMAND> command", where command is either VAR/IMPORT/MIXIN/INCLUDE.
+
+Input
+```css
+@import 'qqq' #
+```
+Output
+```
+Invalid IMPORT command
+```
+
+### Unknown variable (i.e. a variable that is used without definition or prior to its definition). Print "Unknown variable"
+
+Input
+```css
+body {
+  font: 100% $font-stack;
+  color: $primary-color;
+}
+```
+Output
+```
+Unknown variable
+```
