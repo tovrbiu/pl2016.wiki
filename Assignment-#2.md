@@ -6,8 +6,33 @@ Due November 3, 2015 at 11pm
 
 In this assignment you will write preprocessor that converts CSS to Sass. 
 
-**Background**: CSS (Cascading Style Sheets) is a style sheet language and an important technology for websites. Its purpose is to describe the visual style of HTML document. Sass extends CSS and provides additional features that don't exists in CSS, however as it cannot be used directly in websites, thus it needs to be translated to a standard CSS file. The preprocessor you will write will only support processing of subset of Saas. No prior knowledge in CSS/Sass is required for this assignment.
+**Background**: CSS (Cascading Style Sheets) is a style sheet language and an important technology for websites. Its purpose is to describe the visual style of HTML document. Sass extends CSS and provides additional features that don't exists in CSS, however as it cannot be used directly in websites, thus needs to be translated to a standard CSS file. The preprocessor you will write will only support processing of subset of Saas. No prior knowledge in CSS/Sass is required for this assignment.
 
 **Goals**: The goals in this assignment:
 1. Practice flex & flex automata.
-2. Understand the parsing limits 
+2. Understand the parsing limits of regex/automate
+
+## Description
+
+### Terms
+* EOF - End of file
+* EOL - End of line '\n'
+* WS - white space: space, tab or '\n'
+* WSS - white spaces sequence: a sequence of zero or more WS
+* NEWSS - non empty WSS
+
+### Supported Sass Features
+
+**Variables**
+
+Example:
+
+```css
+$font-stack:    Helvetica, sans-serif;
+$primary-color: #333;
+
+body {
+  font: 100% $font-stack;
+  color: $primary-color;
+}
+```
