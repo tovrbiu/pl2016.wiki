@@ -20,7 +20,7 @@ In this assignment you will write preprocessor that converts CSS to Sass.
 * WS - white space: space, tab or '\n'
 * WSS - white spaces sequence: a sequence of zero or more WS
 * NEWSS - non empty WSS
-* NAME - sequence that starts with a-z, A-Z and followed by zero or more a-z, A-Z, 0-9, '-', '_'
+* NAME - sequence that starts with a-z, A-Z, '_' and followed by zero or more a-z, A-Z, 0-9, '-', '_'
 
 ### Supported Sass Features
 
@@ -50,7 +50,7 @@ body {
 ```
 
 Variable declaration syntax:
-'$' NAME WSS ':' WSS WORD ';'
+$ NAME WSS : WSS WORD WSS ;
 
 WORD here is a non-empty sequence of characters, other than ';'.
 
@@ -61,6 +61,7 @@ Variable usage syntax:
 
 Import allows to include other Saas files into a Saas file.
 
+Input (Sass):
 ```css
 // this file will import a file named 'reset' to this file
 
@@ -71,3 +72,59 @@ body {
   background-color: #efefef;
 }
 ```
+
+Output(CSS):
+```css
+// this file will import a file named 'reset' to this file
+
+
+
+body {
+  font: 100% Helvetica, sans-serif;
+  background-color: #efefef;
+}
+```
+
+In this assignment we will not actually include an imported file, but only check import command syntax is legal. Therefore, the affect on the output (for a legal import) will only be to erase the import command from the output (i.e. the part that starts from @import up to ending semi-colon)
+
+Variable declaration syntax:
+@import NEWSS 'NAME' WSS ;
+
+**Mixin/Include**
+
+Mixin command let you define parameterized block, that can be later used by include commands.
+
+Input (Sass):
+```css
+@mixin border-radius($radius) {
+  -webkit-border-radius: $radius;
+     -moz-border-radius: $radius;
+      -ms-border-radius: $radius;
+          border-radius: $radius;
+}
+
+.box { @include border-radius(10px); }
+```
+
+Output(CSS):
+```css
+.box {
+  -webkit-border-radius: 10px;
+  -moz-border-radius: 10px;
+  -ms-border-radius: 10px;
+  border-radius: 10px;
+}
+```
+
+The mixin command is erased from the output, and the include command is replaced by the parameterized block of the mixin command.
+
+Mixin command syntax:
+@mixin NEWSS NAME WSS ( $ NAME ) WSS { CONTENT }
+
+CONTENT here is a non-empty sequence of characters, other than '}'.
+Note: you may also assume it does not contain '@' or other variable declaration other than the formal parameter to the block. In short, you don't need to check the content legality of CONTENT.
+
+Include command syntax:
+
+@include WSS NAME WSS ( WSS NAME WSS ) WSS ;
+
