@@ -20,13 +20,17 @@ In this assignment you will write preprocessor that converts CSS to Sass.
 * WS - white space: space, tab or '\n'
 * WSS - white spaces sequence: a sequence of zero or more WS
 * NEWSS - non empty WSS
+* NAME - sequence that starts with a-z, A-Z and followed by zero or more a-z, A-Z, 0-9, '-', '_'
 
 ### Supported Sass Features
 
 **Variables**
 
+Allow to store style information in variable and reuse the stored information throughout the stylesheet.
+
 Example:
 
+Input (Saas):
 ```css
 $font-stack:    Helvetica, sans-serif;
 $primary-color: #333;
@@ -34,5 +38,36 @@ $primary-color: #333;
 body {
   font: 100% $font-stack;
   color: $primary-color;
+}
+```
+
+Input (CSS):
+```css
+body {
+  font: 100% Helvetica, sans-serif;
+  color: #333;
+}
+```
+
+Variable declaration syntax:
+'$' NAME WSS ':' WSS WORD ';'
+
+WORD here is a non-empty sequence of characters, other than ';'.
+
+Variable usage syntax:
+'$' NAME
+
+**import**
+
+Import allows to include other Saas files into a Saas file.
+
+```css
+// this file will import a file named 'reset' to this file
+
+@import 'reset';
+
+body {
+  font: 100% Helvetica, sans-serif;
+  background-color: #efefef;
 }
 ```
