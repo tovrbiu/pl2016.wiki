@@ -88,7 +88,7 @@ body {
 
 In this assignment we will not actually include an imported file, but only check import command syntax is legal. Therefore, the affect on the output (for a legal import) will only be to erase the import command from the output (i.e. the part that starts from @import up to ending semi-colon)
 
-Variable declaration syntax:
+Import syntax:
 @import NEWSS 'NAME' WSS ;
 
 **Mixin/Include**
@@ -155,6 +155,8 @@ Output
 ```
 Bad variable name
 ```
+
+### Duplicate variable. Print: "Duplicate variable"
 
 ### Unknown command. Print: "Unknown command"
 
