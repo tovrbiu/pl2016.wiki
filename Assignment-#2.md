@@ -6,12 +6,12 @@ Due November 3, 2015 at 11pm
 
 In this assignment you will write preprocessor that converts CSS to Sass. 
 
-**Background**: CSS (Cascading Style Sheets) is a style sheet language and an important technology for websites. Its purpose is to describe the visual style of HTML document. Sass extends CSS and provides additional features that don't exists in CSS, however as it cannot be used directly in websites, thus needs to be translated to a standard CSS file. The preprocessor you will write will only support processing of subset of Saas. 
->No prior knowledge in CSS/Sass is required for this assignment.
+**Background**: CSS (Cascading Style Sheets) is a style sheet language, and an important technology for websites, where its purpose is to describe the visual style of HTML document. Sass extends CSS and provides additional features that don't exists in CSS, however, as it cannot be used directly in websites, thus it needs to be translated to a standard CSS file. The preprocessor you will write will only support a subset of Saas features. 
+>Note: No prior knowledge in CSS/Sass is required for this assignment.
 
 **Goals**: The goals in this assignment:
 1. Practice flex & flex automata.
-2. Understand the parsing limits of regex/automate
+2. Understand the power and the limitation of parsing using regex/automate.
 
 ## Description
 
@@ -27,7 +27,7 @@ In this assignment you will write preprocessor that converts CSS to Sass.
 
 **Variables**
 
-Allow to store style information in variable and reuse the stored information throughout the stylesheet.
+Allow to store style information in a variable and to reuse the stored information throughout the stylesheet document.
 
 Example:
 
@@ -42,7 +42,7 @@ body {
 }
 ```
 
-Input (CSS):
+Output (CSS):
 ```css
 body {
   font: 100% Helvetica, sans-serif;
@@ -53,7 +53,7 @@ body {
 Variable declaration syntax:
 $ NAME WSS : WSS WORD WSS ;
 
-WORD here is a non-empty sequence of characters, other than ';'.
+WORD here is a non-empty sequence of any character other than ";".
 
 Variable usage syntax:
 '$' NAME
@@ -86,14 +86,14 @@ body {
 }
 ```
 
-In this assignment we will not actually include an imported file, but only check import command syntax is legal. Therefore, the affect on the output (for a legal import) will only be to erase the import command from the output (i.e. the part that starts from @import up to ending semi-colon)
+In this assignment we will not actually include files, but only check that the import command syntax is legal whenever used. Therefore, the affect on the output (for a legal import) will only be to erase the import command from the output (i.e. the part that starts from @import up to the ending semi-colon).
 
 Import syntax:
 @import NEWSS 'NAME' WSS ;
 
 **Mixin/Include**
 
-Mixin command let you define parameterized block, that can be later used by include commands.
+Mixin command let you define a parameterized block, that can be further used by include commands.
 
 Input (Sass):
 ```css
@@ -122,19 +122,19 @@ The mixin command is erased from the output, and the include command is replaced
 Mixin command syntax:
 @mixin NEWSS NAME WSS ( $ NAME ) WSS { CONTENT }
 
-CONTENT here is a non-empty sequence of characters, other than '}'.
+CONTENT here is a non-empty sequence of any character, other than "}".
 
 >Note: you may also assume it does not contain '@' or other variable declaration other than the formal parameter to the block. In short, you don't need to check the content legality of CONTENT.
 
 Include command syntax:
 
-@include WSS NAME WSS ( WSS VAL WSS ) WSS ;
+@include WSS NAME WSS ( VAL ) WSS ;
 
 VAL here is a non empty sequence of a-z A-Z 0-9.
 
 ## Output
 
-In case of a valid Saas, you will output the processed file to standard output.
+In case of a valid Saas, you will output the processed file to the standard output.
 > Note: even if a Saas file is valid, it may be that the produced file is not a valid CSS. You don't need to check the validity of the produced CSS. For example, the following is a legal Saas file, though it produces invalid CSS file.
 ```css
 body {
@@ -192,4 +192,22 @@ body {
 Output
 ```
 Unknown variable
+```
+
+You can write in C/C++, but it's highly recommended to use C++ for its STL libraries. You are allowed to use the following functions in your code:
+```c++
+string trim(string s) {
+    s.erase(s.begin(), find_if(s.begin(), s.end(), not1(ptr_fun<int, int>(isspace))));
+	s.erase(find_if(s.rbegin(), s.rend(), not1(ptr_fun<int, int>(isspace))).base(), s.end());
+    return s;
+}
+
+string replaceAll(string str, const string& from, const string& to) {
+    size_t start_pos = 0;
+    while((start_pos = str.find(from, start_pos)) != string::npos) {
+        str.replace(start_pos, from.length(), to);
+        start_pos += to.length(); 
+    }
+    return str;
+}
 ```
