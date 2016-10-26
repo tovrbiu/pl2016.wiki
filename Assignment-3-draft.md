@@ -39,7 +39,7 @@ a sequence of digits (at least one). For example: $13$. If the sequence‟s leng
 Remarks:
 
 1. ```^``` is power operator (e.g. ```2^3 = 8```). You can assume the exponent is always positive integer (including ```0```).
-2. ```~, $``` operation are the equivalent of ```--```, ```++``` in C/C++, respectively. Can operate only on variables.
+2. ```~, $``` operation are the equivalent of ```--```, ```++``` in C/C++, respectively. Can operate only on variables (applying ```~, $``` on a non-variable is an error).
 3. For the comparison and logical operations integral, value ```!=0``` means **true** and ```==0``` **false**.
 4. In ```/``` (division) you need to check for zero division. Also, always use floor for division (e.g. ```2/3 = 0```).
 5. Evaluating Boolean arithmetic is according to short circuit rule
@@ -67,6 +67,17 @@ A sequence of ascii characters enclosed by doublequotes.
 ```javascript
 "father"
 "@#$ _ %% xyz"
+```
+
+### Escape Sequences
+
+A character preceded by a backslash (```\```) is an escape sequence and has a special meaning. For example, ```\n``` in a string inserts a newline, ```\t``` inserts tab, etc. You will need to implement only the escape of ```"``` (by ```"\```), and the escape for backslash ```\``` itself (by ```\\```). All other escape sequences (\n, \t, etc.) will be considered as errors.
+
+```javascript
+"""                  // error!
+"\""                 // OK - it's the string that contains only "
+"\\"                 // OK - it's the string that contains only \
+"\n"                 // error!
 ```
 
 ### Operators
@@ -111,7 +122,7 @@ Associative array with key-value. In this assignment keys will be restricted to 
 {} // empty map
 {a:1, b:2, c:3}
 ```
-> When a map is created using the map syntax
+When a map is created using the map syntax
 ```javascript
 {a:1, b:2}
 ```
@@ -119,7 +130,7 @@ The name for the keys has the same limitation as for variable names. For example
 ```javascript
 {a$b:1}
 ```
-As we shall see later, the string "a$b" can be used as a key, but by using a different syntax.
+As we shall see later, the string "a$b" can be used as a key, but only with the subscript operator.
 
 ## Variables
 
