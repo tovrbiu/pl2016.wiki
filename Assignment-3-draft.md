@@ -7,7 +7,7 @@ You will practice in this assignment with flex and bison. Most of the work of th
 * EOF - End of file
 * EOL - End of line '\n'
 * WS - white space: space, tab or '\n'
-* NAME - a sequence that starts with a-z, A-Z, '_' and followed by zero or more a-z, A-Z, 0-9, '_'
+* VARNAME - a sequence that starts with a-z, A-Z, '_' and followed by zero or more a-z, A-Z, 0-9, '_'
 
 # Types
 
@@ -79,6 +79,29 @@ A sequence of ascii characters enclosed by doublequotes.
 |            |  +            | Concatenation                       |   left      |
 | Lowest     |  =~           | Find                                |             |
 
+```javascript
+"a" + "b"                   // = "ab"
+"a" + "b" + "c"             // = "abc"
+"a" + 1                     // = "a1"
+1 + "a"                     // = "1a"
+^"abc"                      // = "cba"
+^"abc" + "d"                // = "cbad"
+^("abc" + "d")              // = "dcba"
+"abcdefg"[1..3]             // = "bcd" (elements from 1 to 3, including 3)
+"abcdefg"[1]                // = "b" (singleton range)
+"abc"[1..5]                 // = error! (out of range)
+^"abc"[0]                   // = "c"
+^("abc"[0])                 // = "a"
+"abccde" =~ "c"             // = 2
+"I like ice cream" =~ "ice" // = 8
+"abccde" =~ "f"             // = -1
+```
+
+Remarks: 
+1. It is allowed to concatenate a String with an Int. In this case the integer is automatically cast to string.
+2. The Sub-string operator is taking a range, e.g. ```"cactus"[1..2]``` or singleton range ```"cactus"[1]```. If using a non-singleton range, only integer literals can be used, e.g. ```"cactus"[1+1..3]``` is illegal. For singleton range any int expression is allowed, e.g., ```"cactus"[1-1^5]``` is Okay.
+3. In expression X =~ Y, the find operator returns the index of the first occurrence of Y as a substring in X (index starts from 0), or -1 if Y is not in X.
+
 ## Map
 
 Associative array with key-value. In this assignment keys will be restricted to String and the values to Integer.
@@ -87,44 +110,54 @@ Associative array with key-value. In this assignment keys will be restricted to 
 {} // empty map
 {a:1, b:2, c:3}
 ```
+> When a map is created using the map syntax
+```javascript
+{a:1, b:2}
+```
+The name for the keys has the same limitation as for variable names. For example, the following is invalid syntax.
+```javascript
+{a$b:1}
+```
+As we shall see later, the string "a$b" can be used as a key, but by using a different syntax.
 
 ## Variables
 
+The expressions for the different types can be stored into variables.
+
 The syntax for declaring a variable is
 ```javascript 
-var <VAR_NAME> = expr
+var <VARNAME> = expr
 ```
 
 Right-hand ```expr``` might be of type ```Int```, ```String``` or ```Map```.
 
-Variable name ```<VAR_NAME>``` is composed of the following characters:\verb|'a'-'z'|, \verb|'0'-'9'| and \verb|'_'| (i.e., a composition of lower case letters, digits and underscore). A variable name must begin with a letter. Examples of valid names are: \verb|"var24", "t", "myvar"|. Examples of invalid names are: \verb|"88", "69_", "aFG", "K", "8i"|.
+Variable name ```<VARNAME>``` is composed of the following characters: ```'a'-'z', '0'-'9' and '_'``` (i.e., a composition of lower case letters, digits and underscore). A variable name must begin with a letter. Examples of valid names are: ```var24, t, myvar```. Examples of invalid names are: ```88, 69_, aFG, K, 8i```.
 
 ```javascript
-var x = 99
+var x = 99        // x is Int
 var y = 9 * 5
-var arr = [1,2]
-var a = [1,2] @ [3]
+var s = "foo"     // s is String
+var m = {xyz:1}   // m is Map   
 ```
-
 Alternatively, a variable can be declared along with its type.
-The syntax for declaring a variable with a type is: ```<TYPE> <VAR_NAME> = expr```, where ```<TYPE>``` is  Int, String or Map. The left-hand side type must match the type of the right-hand side expression.
+The syntax for declaring a variable with a type is: ```var <VAR_NAME> : <TYPE> = expr```, where ```<TYPE>``` is  Int, String or Map. The left-hand side type must match the type of the right-hand side expression.
 
 ```javascript
-int     x   =    99        # OK
-var     xx  =    []        # OK
-Array   a   =    []        # OK
-int     y   =    []        # error!
-Array   z   =    1         # error!
+var     x :Int       =    99        // OK
+var     xx:String    =   "aa"       // OK
+var     a: Map       =    {}        // OK
+var     y: Int       =    {}        // error!
+var     z:String     =    1         // OK - automatic casting from Int to String
 ```
 
-The syntax for variable assignment is: ```<VAR_NAME> = expr```. Notice that in assignment the left-hand side variable must be previously declared and its type must match the type of the right-hand side expression.
+The syntax for variable assignment is: ```<VARNAME> = expr```. Notice that in assignment the left-hand side variable must be previously declared and its type must match the type of the right-hand side expression.
 
 ```javascript
-int x = 99
+var x:int = 99
 var y = 100
-x = 15              # now x equals to 15
-y = 16              # OK, the type of 'y' is int
-x = []              # error!
+x = 15              // now x equals to 15
+y = 16              // OK, the type of 'y' is int
+x = "12"            // error!
 ```
 
 ## Whitespace
