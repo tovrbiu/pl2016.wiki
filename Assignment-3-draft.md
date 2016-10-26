@@ -98,6 +98,7 @@ A sequence of ascii characters enclosed by doublequotes.
 ```
 
 Remarks: 
+
 1. It is allowed to concatenate a String with an Int. In this case the integer is automatically cast to string.
 2. The Sub-string operator is taking a range, e.g. ```"cactus"[1..2]``` or singleton range ```"cactus"[1]```. If using a non-singleton range, only integer literals can be used, e.g. ```"cactus"[1+1..3]``` is illegal. For singleton range any int expression is allowed, e.g., ```"cactus"[1-1^5]``` is Okay.
 3. In expression X =~ Y, the find operator returns the index of the first occurrence of Y as a substring in X (index starts from 0), or -1 if Y is not in X.
@@ -159,6 +160,34 @@ x = 15              // now x equals to 15
 y = 16              // OK, the type of 'y' is int
 x = "12"            // error!
 ```
+## Maps Operations
+
+A value in a map, can be read or set either by the dot operator ```.``` or the subscript operator ```[]```.
+
+**Dot operator**
+
+```javascript
+{cat:1+1,dog:2*2}.cat       // = 2
+var m = {a:(1+1)-1}
+m.a                         // = 1
+m.a = 5 * 5                 // m = {a:25}
+```
+
+Using dot you can only get/set values in a map that their name restricted to variable name syntax (e.g. ```m.x#b``` is invalid, even if the map ```m``` contains ```m.x#b``` as a key). 
+
+With the subscript operation a key can be any sequence of ascii  characters (excluding WS and newline).
+
+**Subscript operator**
+
+```javascript
+var m = {x:99}       
+m["x"]                         // = 99
+m["x"] = 101                   // = 101
+m["y"] = 15                    // m = {x:101, y:15} (y is a new variable)
+m["y@#$Z"] = 88                // m = {x:101, y:15, y@#$Z:88}
+```
+
+> Trying to get the value for a key, that does not exist in a map, is an error.
 
 ## Whitespace
 
