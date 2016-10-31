@@ -130,6 +130,11 @@ Map/Dictionary/Associative array is collection which consists pairs of key and v
 {fish: 1^5-99, x_1: (19 + 6) / 5, t2: "aa" =~ "b"}
 ```
 
+A map can't have duplicate keys.
+```javascript
+{a:1, b:2, a:3}  // error!
+```
+
 In the initialization form of maps, the names for the keys have the same limitation as for variable names, i.e. only variable names syntax for map's keys is allowed. For example, the following is an error.
 ```javascript
 {a$b:1}
@@ -145,9 +150,9 @@ The syntax for declaring a variable is
 var <VARNAME> = expr
 ```
 
-> Notice that in our syntax, upon declaration the variable must be initialize with a value
+> Notice that in our syntax, upon declaration the variable must be initialized with a value.
 
-Right-hand ```expr``` might be of type ```Int```, ```String``` or ```Map```. The type of the variable is the same as the type of the expression.
+Right-hand ```expr``` might be of type ```Int```, ```String``` or ```Map```. The type of the variable is the same as the type of the expression. A variable can be declared only once.
 
 > Reminder: Variable name ```<VARNAME>``` is composed of the following characters: ```'a'-'z', '0'-'9' and '_'``` (i.e., a composition of lower case letters, digits and underscore). A variable name must begin with a letter. Examples of valid names are: ```var24, t, myvar```. Examples of invalid names are: ```88, 69_, aFG, K, 8i```.
 
@@ -168,7 +173,9 @@ var     y: Int       =    {}        // error!
 var     z:String     =    1         // OK - automatic casting from Int to String
 ```
 
-The syntax for variable assignment is: ```<VARNAME> = expr```. Notice that in assignment the left-hand side variable must be previously declared and its type must match the type of the right-hand side expression.
+The syntax for variable assignment is: 
+```<VARNAME> = expr``` 
+Notice that in assignment the left-hand side variable must be previously declared and its type must match the type of the right-hand side expression.
 
 ```javascript
 var x:int = 99
@@ -197,9 +204,11 @@ With the subscript operation a key can be any sequence of ascii  characters (exc
 **Subscript operator**
 
 ```javascript
-var m = {x:99}       
+var m = {x:99}                 // m = {x:99}
 m["x"]                         // = 99
-m["x"] = 101                   // = 101
+m["x"] = 101                   // m = {x:101}
+m["x"]                         // = 101
+m.x                            // = 101
 m["y"] = 15                    // m = {x:101, y:15} (y is a new variable)
 m["y@#$Z"] = 88                // m = {x:101, y:15, y@#$Z:88}
 ```
@@ -209,3 +218,52 @@ m["y@#$Z"] = 88                // m = {x:101, y:15, y@#$Z:88}
 ## Whitespace
 
 Whitespace ```' '``` (space) or ```\t``` (tab) are ignored (only useful to separate tokens).
+
+## Output
+
+Each line of an expression or statement ends by `\n` or `;`. Only lines that are ended with `\n` are outputted. Expressions that end with ```;``` are not outputted even if after `;` a `\n` is followed. Empty lines that contain only `\n` or `;` are OK (no error and no feedback).
+
+The format for output:
+1.  For expressions: `it:<TYPE>=<EXPRESSION>`
+2.  For variables declaration/assignment:```<VARNAME>:<TYPE>=<EXPRESSION>```
+
+**Print Int Expression/Variable**
+(odd lines are the inputs. Even lines are the outputs)
+```javascript
+5 + 99-5
+it:Int=99
+var x = -8
+x:Int=-8
+x = 9
+x:Int=9
+```
+For strings expressions, we print strings content with enclosing `"`.
+**Print String Expression/Variable**
+```javascript
+"xyz"
+it:String="xyz"
+var x = "a" + "b"
+x:String="ab"
+```
+
+For Maps expressions, we print maps content, such that entries are sorted lexicographic by map's keys names.
+**Print Map Expression/Variable**
+```javascript
+{b:1, a: 9 + 5}
+it:Map={a:14,b:1}
+var x = {}
+x:Map={}
+```
+
+## Handling Errors
+
+Error may occur on:
+* Illegal syntax (discovered by flex/bison)
+* Duplicate declaration of a variable
+* Using undefined variable in expression or assignment
+* Left-hand side variable type does not match right-hand side expression
+* Zero division
+* Out of bound range/get/set
+* Any other error specified earlier in the assignment
+
+Commands that produce feedback are printed regularly, until an error is discovered. On the first error, just print `error` and exit.
