@@ -1,3 +1,15 @@
+
+<blockquote>
+<h3>Submission Notes</h3>
+<li>Assignment name: Ex3
+<li>Assignment weight: 24%
+<li>The assignment should run on the department computer: u2
+<li>Submission via `submit` system (submit.cs.biu.ac.il).
+<li>You must supply (at least) the following files: makefile, ex3.lex ex3.y
+<li>At the head of your Flex/Bison files, add a remark with your: name, ID, group, user-name
+<li>The running executable must bear the name: a.out
+</blockquote>
+
 # Introduction
 
 In this assignment you are requested to implement a simple language with integers, strings and maps.
@@ -5,16 +17,15 @@ You will practice in this assignment with flex and bison. Most of the work of th
 
 ### Terms
 * EOF - End of file
-* EOL - End of line ```'\n'``` (newline)
-* WS - white space: space ```' '```, tab or ```'\n'```
-* VARNAME - a sequence that starts with ```a-z A-Z _``` that followed by zero or more ```a-z A-Z 0-9 _```
+* EOL - End of line `\n` (newline)
+* WS - white space: space ` `, tab or `\n`
+* VARNAME - a sequence that starts with `a-z A-Z _` that followed by zero or more `a-z A-Z 0-9 _`
 
 # Types
 
-
 ## Integer 
 
-A sequence of digits (at least one). For example: $13$. If the sequence's length is more than 1, then the first character cannot be $0$, i.e., $06$ is NOT a valid integer number.
+A sequence of digits (at least one). For example: `13`. If the sequence's length is more than 1, then the first character cannot be `0`, i.e., `06` is NOT a valid integer number.
 
 ```javascript
 12     // OK
@@ -39,13 +50,17 @@ A sequence of digits (at least one). For example: $13$. If the sequence's length
 
 Remarks:
 
-1. ```^``` is power operator (e.g. ```2^3 = 8```). You can assume the exponent is always positive integer (including ```0```). 
-2. ```~, $``` operations are the equivalent of ```--```, ```++``` in C/C++, respectively. Can operate only on variables (applying ```~, $``` on a non-variable is an error). The ```~, $``` operations can be used in pre/post form, as in C/C++.
-3. For the comparison and logical operations integral, value ```!=0``` means **true** and ```==0``` **false**.
-4. In ```/``` (division) you need to check for zero division. Also, always use floor for division (e.g. ```2/3 = 0```).
+1. `^` is power operator (e.g. `2^3 = 8`). You can assume the exponent is always positive integer (including `0`). 
+2. `~, $` operations are the equivalent of `--`, `++` in C/C++, respectively. Can operate only on variables (applying `~, $` on a non-variable is an error). The `~, $` operations can be used in pre/post form, as in C/C++.
+3. For the comparison and logical operations integral, value `!=0` means **true** and `==0` **false**.
+4. In `/` (division) you need to check for zero division. Also, always use floor for division (e.g. `2/3 = 0`).
 5. Evaluating Boolean arithmetic is according to short circuit rule
-    1. ```expr1 && expr2```: if ```expr1``` is false, then ```expr2``` is not evaluated.
-    2. ```expr1 || expr2```: if expr1 is true, then ```expr2``` is not evaluated.
+    1. `expr1 && expr2`: if `expr1` is false, then `expr2` is not evaluated.
+    2. `expr1 || expr2`: if expr1 is true, then `expr2` is not evaluated.
+
+>For Boolean arithmetic this may help you:
+ 
+>Section [3.4.8] 'Actions in Mid-Rule' [http://www.gnu.org/software/bison/manual/bison.html](http://www.gnu.org/software/bison/manual/bison.html)
 
 ```javascript
 1 + 3 * 5^2                 // = 76
@@ -63,7 +78,7 @@ Remarks:
 
 ## String
 
-A sequence of ascii characters enclosed by doublequotes.
+A sequence of ascii characters enclosed by doublequotes (`"`).
 
 ```javascript
 "father"
@@ -72,7 +87,7 @@ A sequence of ascii characters enclosed by doublequotes.
 
 ### Escape Sequences
 
-A character preceded by a backslash (```\```) is an escape sequence and has a special meaning. For example, ```\n``` in a string inserts a newline, ```\t``` inserts tab, etc. You will need to implement only the escape of ```"``` (by ```"\```), and the escape for backslash ```\``` itself (by ```\\```). All other escape sequences (\n, \t, etc.) will be considered as errors.
+A character preceded by a backslash (`\`) is an escape sequence and has a special meaning. For example, `\n` in a string inserts a newline, `\t` inserts tab, etc. You will need to implement only the escape of `"` (by `"\`), and the escape for backslash `\` itself (by `\\`). All other escape sequences (`\n`, `\t`, etc.) will be considered as errors.
 
 ```javascript
 """                  // error!
@@ -111,10 +126,10 @@ A character preceded by a backslash (```\```) is an escape sequence and has a sp
 
 Remarks: 
 
-1. The binary ```+``` operation can operate with String and Int. In this case the integer is automatically cast to string.
-2. The substring operator is taking a range, e.g. ```"cactus"[1..2]``` or singleton range ```"cactus"[1]```. If using a non-singleton range, only integer literals can be used, e.g. ```"cactus"[1+1..3]``` is illegal. For singleton range any int expression can be used, e.g., ```"cactus"[1-1^5]``` is Okay.
-3. In the expression ```X =~ Y```, the find operator returns the index of the first occurrence of Y as a substring in X (indices start from 0), or -1 if Y is not in X.
-4. The binary ```+``` operation has higher precedence over ```X =~ Y``` for both strings and integers. Hence,
+1. The binary `+` operation can operate with String and Int. In this case the integer is automatically cast to string.
+2. The substring operator is taking a range, e.g. `"cactus"[1..2]` or singleton range `"cactus"[1]`. If using a non-singleton range, only integer literals can be used, e.g. `"cactus"[1+1..3]` is illegal. For singleton range any int expression can be used, e.g., `"cactus"[1-1^5]` is Okay.
+3. In the expression `X =~ Y`, the find operator returns the index of the first occurrence of Y as a substring in X (indices start from 0), or -1 if Y is not in X.
+4. The binary `+` operation has higher precedence over `X =~ Y` for both strings and integers. Hence,
 ```javascript
 "abc" =~ "b" + 1     // = -1 
 ("abc" =~ "b") + 1   // = 2
@@ -139,7 +154,7 @@ In the initialization form of maps, the names for the keys have the same limitat
 ```javascript
 {a$b:1}
 ```
-As we shall see later, the string "a$b" can be used as a key, but only when using the subscript operator.
+As we shall see later, the string `"a$b"` can be used as a key, but only when using the subscript operator.
 
 ## Variables
 
@@ -152,9 +167,9 @@ var <VARNAME> = expr
 
 > Notice that in our syntax, upon declaration the variable must be initialized with a value.
 
-Right-hand ```expr``` might be of type ```Int```, ```String``` or ```Map```. The type of the variable is the same as the type of the expression. A variable can be declared only once.
+Right-hand ```expr``` might be of type `Int`, `String` or `Map`. The type of the variable is the same as the type of the expression. A variable can be declared only once.
 
-> Reminder: Variable name ```<VARNAME>``` is composed of the following characters: ```'a'-'z', '0'-'9' and '_'``` (i.e., a composition of lower case letters, digits and underscore). A variable name must begin with a letter. Examples of valid names are: ```var24, t, myvar```. Examples of invalid names are: ```88, 69_, aFG, K, 8i```.
+> Reminder: Variable name `<VARNAME>` is composed of the following characters: `a-z 0-9` and `_` (i.e., a composition of lower case letters, digits and underscore). A variable name must begin with a letter. Examples of valid names are: `var24, t, myvar`. Examples of invalid names are: `88, 69_, aFG, K, 8i`.
 
 ```javascript
 var x = 99        // x is Int
@@ -163,7 +178,7 @@ var s = "foo"     // s is String
 var m = {xyz:1}   // m is Map   
 ```
 Alternatively, a variable can be declared along with its type.
-The syntax for declaring a variable with a type is: ```var <VAR_NAME> : <TYPE> = expr```, where ```<TYPE>``` is  Int, String or Map. The left-hand side type must match the type of the right-hand side expression.
+The syntax for declaring a variable with a type is: `var <VAR_NAME> : <TYPE> = expr`, where `<TYPE>` is  Int, String or Map. The left-hand side type must match the type of the right-hand side expression.
 
 ```javascript
 var     x :Int       =    99        // OK
@@ -174,7 +189,7 @@ var     z:String     =    1         // OK - automatic casting from Int to String
 ```
 
 The syntax for variable assignment is: 
-```<VARNAME> = expr``` 
+`<VARNAME> = expr` 
 Notice that in assignment the left-hand side variable must be previously declared and its type must match the type of the right-hand side expression.
 
 ```javascript
@@ -186,7 +201,7 @@ x = "12"            // x has type Int => error!
 ```
 ## Maps Operations
 
-A value in a map, can be read or set either by the dot operator ```.``` or the subscript operator ```[]```.
+A value in a map, can be read or set either by the dot operator `.` or the subscript operator `[]`.
 
 **Dot operator**
 
@@ -197,7 +212,7 @@ m.a                         // = 1
 m.a = 5 * 5                 // m = {a:25}
 ```
 
-Using dot you can only get/set values in a map that their name restricted to variable name syntax (e.g. ```m.x#b``` is invalid, even if the map ```m``` contains ```m.x#b``` as a key). 
+Using dot you can only get/set values in a map that their name restricted to variable name syntax (e.g. `m.x#b` is invalid, even if the map `m` contains `m.x#b` as a key). 
 
 With the subscript operation a key can be any sequence of ascii  characters (excluding WS and newline).
 
@@ -217,53 +232,126 @@ m["y@#$Z"] = 88                // m = {x:101, y:15, y@#$Z:88}
 
 ## Whitespace
 
-Whitespace ```' '``` (space) or ```\t``` (tab) are ignored (only useful to separate tokens).
+Whitespace ` ` (space) or `\t` (tab) are ignored (only useful to separate tokens).
 
 ## Output
 
-Each line of an expression or statement ends by `\n` or `;`. Only lines that are ended with `\n` are outputted. Expressions that end with ```;``` are not outputted even if after `;` a `\n` is followed. Empty lines that contain only `\n` or `;` are OK (no error and no feedback).
+Each line of an expression or statement ends by `\n` or `;`. Only lines that are ended with `\n` are outputted. Expressions that end with `;` are not outputted even if after `;` a `\n` is followed. Empty lines that contain only `\n` or `;` are OK (no error and no feedback).
 
 The format for output:
 1.  For expressions: `it:<TYPE>=<EXPRESSION>`
-2.  For variables declaration/assignment:```<VARNAME>:<TYPE>=<EXPRESSION>```
+2.  For variables declaration/assignment:`<VARNAME>:<TYPE>=<EXPRESSION>`
 
 **Print Int Expression/Variable**
-(odd lines are the inputs. Even lines are the outputs)
+
+Input:
 ```javascript
 5 + 99-5
-it:Int=99
 var x = -8
-x:Int=-8
 x = 9
+```
+Ouput:
+```javascript
+it:Int=99
+x:Int=-8
 x:Int=9
 ```
-For strings expressions, we print strings content with enclosing `"`.
+
 **Print String Expression/Variable**
+
+For strings expressions, we print strings content with enclosing `"`.
+
+Input:
 ```javascript
 "xyz"
-it:String="xyz"
 var x = "a" + "b"
+```
+
+Output:
+```javascript
+it:String="xyz"
 x:String="ab"
 ```
 
-For Maps expressions, we print maps content, such that entries are sorted lexicographic by map's keys names.
 **Print Map Expression/Variable**
+
+For Maps expressions, we print maps content, such that entries are sorted lexicographic by map's keys names.
+
+Input:
 ```javascript
-{b:1, a: 9 + 5}
 it:Map={a:14,b:1}
-var x = {}
+x:Map={}
+```
+
+Output:
+```javascript
+it:Map={a:14,b:1}
 x:Map={}
 ```
 
 ## Handling Errors
 
 Error may occur on:
-* Illegal syntax (discovered by flex/bison)
-* Duplicate declaration of a variable
-* Using undefined variable in expression or assignment
-* Left-hand side variable type does not match right-hand side expression
-* Zero division
-* Out of bound range/get/set
+
+* Illegal syntax (discovered by flex/bison)
+* Duplicate declaration of a variable
+* Using undefined variable in expression or assignment
+* Left-hand side variable type does not match right-hand side expression
+* Zero division
+* Out of bound range/get/set
 * Any other error specified earlier in the assignment
 
 Commands that produce feedback are printed regularly, until an error is discovered. On the first error, just print `error` and exit.
+
+## More Examples
+
+Input:
+```javascript
+var x = 0
+$x && $x; x
+```
+
+Output:
+```javascript
+x:Int=0
+it:Int=2
+```
+
+Input:
+```javascript
+var x = 0;x$ && $x; x
+```
+
+Output:
+```javascript
+it:Int=1
+```
+
+<blockquote>
+<h3>General Notes</h3>
+<li>You can use (and it's recommended) C/C++ standard libraries (e.g. C++ STL: string, set, map,
+vector, etc.). Normally, the libraries are used for the grammar semantic (i.e. the actions callback),
+which should be kept minimal (most of your work is to define Flex/Bison rules).
+
+<li>Do try and write lots of test cases and check your work. The one supplied by me, does not pretend to
+check even 1.78% of what you will be checked later (after the deadline).
+
+<li>You can look at the make file at the end of the PPT #3
+
+<li>Some characters are dierent between Linux and Windows OS (e.g., EOL). Thus, when you write
+your own test files, don't forget to `dos2unix` when migrating them from your Win platform to Planets
+Linux.
+
+<li>You may consult others (friends, internet, etc...) but copying or communal work is forbidden. Please
+do not plagiarize. We make all effort to catch such cases (remember, we have accumulated students
+work for already 5 years).
+
+<li>It is a long assignment (denition and implementation). Please read it carefully. Also, make sure to
+get update on the Q & A.
+
+<li>See the published input/output examples. Your grade should be (at least) 100 on those.
+
+</blockquote>
+
+
+**Good Luck!**
