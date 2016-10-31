@@ -5,21 +5,22 @@ You will practice in this assignment with flex and bison. Most of the work of th
 
 ### Terms
 * EOF - End of file
-* EOL - End of line '\n'
-* WS - white space: space, tab or '\n'
-* VARNAME - a sequence that starts with a-z, A-Z, '_' and followed by zero or more a-z, A-Z, 0-9, '_'
+* EOL - End of line ```'\n'``` (newline)
+* WS - white space: space ```' '```, tab or ```'\n'```
+* VARNAME - a sequence that starts with ```a-z, A-Z, _``` that followed by zero or more ```a-z, A-Z, 0-9, _```
 
 # Types
 
 
 ## Integer 
 
-a sequence of digits (at least one). For example: $13$. If the sequence‟s length is more than 1 than the first character cannot be $0$, i.e., $06$ is NOT a valid integer number.
+A sequence of digits (at least one). For example: $13$. If the sequence's length is more than 1, then the first character cannot be $0$, i.e., $06$ is NOT a valid integer number.
 
 ```javascript
-12
-0
-999
+12     // OK
+0      // OK
+999    // OK
+015    // NOT OK
 ```
 
 ### Operators
@@ -39,7 +40,7 @@ a sequence of digits (at least one). For example: $13$. If the sequence‟s leng
 Remarks:
 
 1. ```^``` is power operator (e.g. ```2^3 = 8```). You can assume the exponent is always positive integer (including ```0```).
-2. ```~, $``` operation are the equivalent of ```--```, ```++``` in C/C++, respectively. Can operate only on variables (applying ```~, $``` on a non-variable is an error).
+2. ```~, $``` operation are the equivalent of ```--```, ```++``` in C/C++, respectively. Can operate only on variables (applying ```~, $``` on a non-variable is an error). 
 3. For the comparison and logical operations integral, value ```!=0``` means **true** and ```==0``` **false**.
 4. In ```/``` (division) you need to check for zero division. Also, always use floor for division (e.g. ```2/3 = 0```).
 5. Evaluating Boolean arithmetic is according to short circuit rule
@@ -110,27 +111,29 @@ A character preceded by a backslash (```\```) is an escape sequence and has a sp
 
 Remarks: 
 
-1. It is allowed to concatenate a String with an Int. In this case the integer is automatically cast to string.
-2. The Sub-string operator is taking a range, e.g. ```"cactus"[1..2]``` or singleton range ```"cactus"[1]```. If using a non-singleton range, only integer literals can be used, e.g. ```"cactus"[1+1..3]``` is illegal. For singleton range any int expression is allowed, e.g., ```"cactus"[1-1^5]``` is Okay.
-3. In expression X =~ Y, the find operator returns the index of the first occurrence of Y as a substring in X (index starts from 0), or -1 if Y is not in X.
+1. The binary ```+``` operation can operate with String and Int. In this case the integer is automatically cast to string.
+2. The substring operator is taking a range, e.g. ```"cactus"[1..2]``` or singleton range ```"cactus"[1]```. If using a non-singleton range, only integer literals can be used, e.g. ```"cactus"[1+1..3]``` is illegal. For singleton range any int expression can be used, e.g., ```"cactus"[1-1^5]``` is Okay.
+3. In the expression ```X =~ Y```, the find operator returns the index of the first occurrence of Y as a substring in X (indices start from 0), or -1 if Y is not in X.
+4. The binary ```+``` operation has higher precedence over ```X =~ Y``` for both strings and integers. Hence,
+```javascript
+"abc" =~ "b" + 1     // = -1 
+("abc" =~ "b") + 1   // = 2
+```
 
 ## Map
 
-Associative array with key-value. In this assignment keys will be restricted to String and the values to Integer.
+Map/Dictionary/Associative array is a collection which consists pairs of key and value. In this assignment keys will be restricted to String and the values to Integer.
 
 ```javascript
 {} // empty map
 {a:1, b:2, c:3}
 ```
-When a map is created using the map syntax
-```javascript
-{a:1, b:2}
-```
-The name for the keys has the same limitation as for variable names. For example, the following is invalid syntax.
+
+The name for the keys has the same limitation as for variable names. For example, the following is an error.
 ```javascript
 {a$b:1}
 ```
-As we shall see later, the string "a$b" can be used as a key, but only with the subscript operator.
+As we shall see later, the string "a$b" can be used as a key, but only when using the subscript operator.
 
 ## Variables
 
