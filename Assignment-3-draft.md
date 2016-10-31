@@ -7,7 +7,7 @@ You will practice in this assignment with flex and bison. Most of the work of th
 * EOF - End of file
 * EOL - End of line ```'\n'``` (newline)
 * WS - white space: space ```' '```, tab or ```'\n'```
-* VARNAME - a sequence that starts with ```a-z, A-Z, _``` that followed by zero or more ```a-z, A-Z, 0-9, _```
+* VARNAME - a sequence that starts with ```a-z A-Z _``` that followed by zero or more ```a-z A-Z 0-9 _```
 
 # Types
 
@@ -28,7 +28,7 @@ A sequence of digits (at least one). For example: $13$. If the sequence's length
 | Priority   |  Character    |  Description                        | Association |
 |:----------:|:--------------|:------------------------------------|:-----------:|
 | Highest    |  ()           | Grouping                            |             |
-|            |  ~ $          | self decrement (~) / incremeant (~) |             |
+|            |  ~ $          | self decrement (~) / incremeant ($) |             |
 |            | ^             | Power                               |   right     |
 |            | - +           | Unary operations                    |             |
 |            | * /           | Multiplication, division            |   left      |
@@ -39,8 +39,8 @@ A sequence of digits (at least one). For example: $13$. If the sequence's length
 
 Remarks:
 
-1. ```^``` is power operator (e.g. ```2^3 = 8```). You can assume the exponent is always positive integer (including ```0```).
-2. ```~, $``` operation are the equivalent of ```--```, ```++``` in C/C++, respectively. Can operate only on variables (applying ```~, $``` on a non-variable is an error). 
+1. ```^``` is power operator (e.g. ```2^3 = 8```). You can assume the exponent is always positive integer (including ```0```). 
+2. ```~, $``` operations are the equivalent of ```--```, ```++``` in C/C++, respectively. Can operate only on variables (applying ```~, $``` on a non-variable is an error). The ```~, $``` operations can be used in pre/post form, as in C/C++.
 3. For the comparison and logical operations integral, value ```!=0``` means **true** and ```==0``` **false**.
 4. In ```/``` (division) you need to check for zero division. Also, always use floor for division (e.g. ```2/3 = 0```).
 5. Evaluating Boolean arithmetic is according to short circuit rule
@@ -87,7 +87,7 @@ A character preceded by a backslash (```\```) is an escape sequence and has a sp
 |:----------:|:--------------|:------------------------------------|:-----------:|
 | Highest    |  ()           | Grouping                            |             |
 |            |  ^            | Reverse                             |             |
-|            |  []           | Sub-string                          |             |
+|            |  []           | Substring                          |             |
 |            |  +            | Concatenation                       |   left      |
 | Lowest     |  =~           | Find                                |             |
 
@@ -122,14 +122,15 @@ Remarks:
 
 ## Map
 
-Map/Dictionary/Associative array is a collection which consists pairs of key and value. In this assignment keys will be restricted to String and the values to Integer.
+Map/Dictionary/Associative array is collection which consists pairs of key and value. In this assignment keys will be restricted to String and the values to Integer.
 
 ```javascript
 {} // empty map
 {a:1, b:2, c:3}
+{fish: 1^5-99, x_1: (19 + 6) / 5, t2: "aa" =~ "b"}
 ```
 
-The name for the keys has the same limitation as for variable names. For example, the following is an error.
+In the initialization form of maps, the names for the keys have the same limitation as for variable names, i.e. only variable names syntax for map's keys is allowed. For example, the following is an error.
 ```javascript
 {a$b:1}
 ```
@@ -137,20 +138,22 @@ As we shall see later, the string "a$b" can be used as a key, but only when usin
 
 ## Variables
 
-The expressions for the different types can be stored into variables.
+Any expressions can be stored into variables. The language is strongly-typed.
 
 The syntax for declaring a variable is
 ```javascript 
 var <VARNAME> = expr
 ```
 
-Right-hand ```expr``` might be of type ```Int```, ```String``` or ```Map```.
+> Notice that in our syntax, upon declaration the variable must be initialize with a value
 
-Variable name ```<VARNAME>``` is composed of the following characters: ```'a'-'z', '0'-'9' and '_'``` (i.e., a composition of lower case letters, digits and underscore). A variable name must begin with a letter. Examples of valid names are: ```var24, t, myvar```. Examples of invalid names are: ```88, 69_, aFG, K, 8i```.
+Right-hand ```expr``` might be of type ```Int```, ```String``` or ```Map```. The type of the variable is the same as the type of the expression.
+
+> Reminder: Variable name ```<VARNAME>``` is composed of the following characters: ```'a'-'z', '0'-'9' and '_'``` (i.e., a composition of lower case letters, digits and underscore). A variable name must begin with a letter. Examples of valid names are: ```var24, t, myvar```. Examples of invalid names are: ```88, 69_, aFG, K, 8i```.
 
 ```javascript
 var x = 99        // x is Int
-var y = 9 * 5
+var y = 9 * 5     // y is Int
 var s = "foo"     // s is String
 var m = {xyz:1}   // m is Map   
 ```
@@ -172,7 +175,7 @@ var x:int = 99
 var y = 100
 x = 15              // now x equals to 15
 y = 16              // OK, the type of 'y' is int
-x = "12"            // error!
+x = "12"            // x has type Int => error!
 ```
 ## Maps Operations
 
@@ -201,7 +204,7 @@ m["y"] = 15                    // m = {x:101, y:15} (y is a new variable)
 m["y@#$Z"] = 88                // m = {x:101, y:15, y@#$Z:88}
 ```
 
-> Trying to get the value for a key, that does not exist in a map, is an error.
+> Trying to get the value for a key that does not exist in a map is an error.
 
 ## Whitespace
 
