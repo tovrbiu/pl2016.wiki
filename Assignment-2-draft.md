@@ -17,11 +17,11 @@ In this assignment you will write preprocessor that converts CSS to Sass.
 
 ### Terms
 * EOF - End of file
-* EOL - End of line '\n'
-* WS - white space: space, tab or '\n'
+* EOL - End of line `\n`
+* WS - white space: space, tab or `\n`
 * WSS - white spaces sequence: a sequence of zero or more WS
 * NEWSS - non empty WSS
-* NAME - sequence that starts with a-z, A-Z, '_' and followed by zero or more a-z, A-Z, 0-9, '-', '_'
+* NAME - sequence that starts with `a-z A-Z _` and followed by zero or more `a-z A-Z 0-9 - _`
 
 ### Supported Sass Features
 
@@ -51,12 +51,14 @@ body {
 ```
 
 Variable declaration syntax:
-$ NAME WSS : WSS WORD WSS ;
+`$ NAME WSS : WSS WORD WSS ;`
 
-WORD here is a non-empty sequence of any character other than ";".
+WORD here is a non-empty sequence of any character other than `;`.
 
 Variable usage syntax:
-'$' NAME
+`$ NAME`
+
+The `$NAME` is replaced with `WORD` (i.e. without the surrendering WSS). 
 
 **import**
 
