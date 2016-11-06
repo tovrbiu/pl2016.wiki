@@ -1,6 +1,6 @@
 # Programming Languages: Assignment #2 (Flex)
 
-Due November 3, 2015 at 11pm
+Due November 24, 2016 at 11pm
 
 ## Introduction
 
@@ -220,21 +220,19 @@ string replaceAll(string str, const string& from, const string& to) {
 Notes:
 
 1. You must use Flex's states functionality.
-2. Your code will probably be checked manually. In order to achieve a high grade, you should make sure
+2. Your code will probably be also checked manually. In order to achieve a high grade, you should make sure
 the action (of the pattern) is as short as possible. Long or complex code (e.g., string manipulation)
 implies you did not use the full power of Flex (which will reflect in a lower grade).
 3. You can get some preliminary help at:
-    1. Flex Examples: [2] -> Example #6: http://comsci.liu.edu/murali/lexyacc/Main.htm
-    2. Compiler Design Using Flex And Yacc, ch. 3.7, p.30
-    3. http://dinosaur.compilertools.net/flex/flex_11.html#SEC11
+    1. Compiler Design Using Flex And Yacc, ch. 3.7, p.30
+    2. http://dinosaur.compilertools.net/flex/flex_11.html#SEC11
 4. You may consult others (friends, internet, etc...) but copying or communal work is forbidden. Please
 do not plagiaries. We make all effort to catch such cases.
 5. Some characters are different between Linux and Windows OS (e.g., EOL). Thus, when you write
 your own test files, don't forget to `dos2unix` when migrating them from your Win platform to u2 Linux.
 6. Remember that your work will be checked (after the deadline) against tougher test files. Therefore,
 make sure to write your own (malicious) test files.
-
-If you have any confusion 
+7. If you have any confusion regarding the expected output, do consult with test files first.
 
 <blockquote>
 <h3>Submission Notes</h3>
