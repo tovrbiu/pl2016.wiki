@@ -2,6 +2,17 @@
 
 Due November 24, 2016 at 11pm
 
+<blockquote>
+<h3>Submission Notes</h3>
+<li>Assignment name: Ex2.
+<li>Assignment weight: 10%.
+<li>The assignment should run on the department computer: u2.
+<li>Submission via <a href="https://submit.cs.biu.ac.il" target="_blank">submit system</a>.
+<li>You must supply (at least) the following files: makefile, ex2.lex.
+<li>At the head of your Flex files, add a remark with your: name, ID, group, user-name.
+<li>The running executable must bear the name: a.out.
+</blockquote>
+
 ## Introduction
 
 In this assignment you will write preprocessor that converts CSS to Sass (i.e. transpiler - source-to-source compiler). 
@@ -233,14 +244,3 @@ your own test files, don't forget to `dos2unix` when migrating them from your W
 6. Remember that your work will be checked (after the deadline) against tougher test files. Therefore,
 make sure to write your own (malicious) test files.
 7. If you have any confusion regarding the expected output, do consult with test files first.
-
-<blockquote>
-<h3>Submission Notes</h3>
-<li>Assignment name: Ex2.
-<li>Assignment weight: 24%.
-<li>The assignment should run on the department computer: u2.
-<li>Submission via [submit system](submit.cs.biu.ac.il).
-<li>You must supply (at least) the following files: makefile, ex2.lex.
-<li>At the head of your Flex/Bison files, add a remark with your: name, ID, group, user-name.
-<li>The running executable must bear the name: a.out.
-</blockquote>
