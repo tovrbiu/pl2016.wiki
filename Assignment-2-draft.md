@@ -4,14 +4,15 @@ Due November 3, 2015 at 11pm
 
 ## Introduction
 
-In this assignment you will write preprocessor that converts CSS to Sass. 
+In this assignment you will write preprocessor that converts CSS to Sass (i.e. transpiler - source-to-source compiler). 
 
-**Background**: CSS (Cascading Style Sheets) is a style sheet language, and an important technology for websites, where its purpose is to describe the visual style of HTML document. Sass extends CSS and provides additional features that don't exists in CSS, however, as it cannot be used directly in websites, thus it needs to be translated to a standard CSS file. The preprocessor you will write will only support a subset of Saas features. 
+**Background**: CSS (Cascading Style Sheets) is a style sheet language, and an important technology for websites, where its purpose is to describe the visual style of HTML document. Sass extends CSS and provides additional features that don't exists in CSS, however, as it cannot be used directly in websites, it needs to be translated to a standard CSS file. The preprocessor you will write will only support a subset of Saas features. 
 >Note: No prior knowledge in CSS/Sass is required for this assignment.
 
 **Goals**: The goals in this assignment:
-1. Practice flex & flex automata.
-2. Understand the power and the limitation of parsing using regex/automate.
+
+1. Practice flex & flex-automata.
+2. Understand the power and limitation when parsing using regex/automata.
 
 ## Description
 
@@ -58,7 +59,7 @@ WORD here is a non-empty sequence of any character other than `;`.
 Variable usage syntax:
 `$ NAME`
 
-The `$NAME` is replaced with `WORD` (i.e. without the surrendering WSS). 
+When used,`$NAME` is replaced with the content of `WORD` (i.e. excluding the surrendering WSS). 
 
 **import**
 
@@ -88,14 +89,14 @@ body {
 }
 ```
 
-In this assignment we will not actually include files, but only check that the import command syntax is legal whenever used. Therefore, the affect on the output (for a legal import) will only be to erase the import command from the output (i.e. the part that starts from @import up to the ending semi-colon).
+In this assignment you do not actually need to include files, just check that the import command syntax is legal whenever used. Hence, the affect on the output (for a legal import) will only be to erase the import command from the output (i.e. the part that starts from @import up to the ending semi-colon), or to report on error in case of invalid syntax.
 
 Import syntax:
 @import NEWSS 'NAME' WSS ;
 
 **Mixin/Include**
 
-Mixin command let you define a parameterized block, that can be further used by include commands.
+Mixin command lets you define a parameterized block, that can be further used by include commands.
 
 Input (Sass):
 ```css
@@ -126,7 +127,7 @@ Mixin command syntax:
 
 CONTENT here is a non-empty sequence of any character, other than "}".
 
->Note: you may also assume it does not contain '@' or other variable declaration other than the formal parameter to the block. In short, you don't need to check the content legality of CONTENT.
+>Note: you may also assume `CONTENT` does not contain '@' or other variable declaration, other than the formal parameter to the block. In short, you don't need to check content legality of CONTENT.
 
 Include command syntax:
 
@@ -136,8 +137,8 @@ VAL here is a non empty sequence of a-z A-Z 0-9.
 
 ## Output
 
-In case of a valid Saas, you will output the processed file to the standard output.
-> Note: even if a Saas file is valid, it may be that the produced file is not a valid CSS. You don't need to check the validity of the produced CSS. For example, the following is a legal Saas file, though it produces invalid CSS file.
+In case of a valid Saas, you will output the processed file to the standard output. Other than the aforementioned substitution/erase, you output any other text as is.  
+> Note: even if a Saas file is valid, it may be that the produced file is invalid CSS. You don't need to check the validity of the produced CSS. For example, the following is a legal Saas file, though it produces invalid CSS file.
 ```css
 body {
   font: 100% $font-stack;
@@ -145,7 +146,7 @@ body {
 }
 ```
 
-If the input contains error, only the first error is printed as follows:
+If the input contains error, only the first error is printed, according to the following rules:
 
 ### Bad variable. Print: "Bad variable name"
 
@@ -196,7 +197,9 @@ Output
 Unknown variable
 ```
 
-You can write in C/C++, but it's highly recommended to use C++ for its STL libraries. You are allowed to use the following functions in your code:
+## General Notes
+
+You can write in C/C++, but it's highly recommended (for your own benefit) to use C++ for its STL libraries. You are allowed to use the following functions in your code:
 ```c++
 string trim(string s) {
     s.erase(s.begin(), find_if(s.begin(), s.end(), not1(ptr_fun<int, int>(isspace))));
@@ -213,3 +216,33 @@ string replaceAll(string str, const string& from, const string& to) {
     return str;
 }
 ```
+
+Notes:
+
+1. You must use Flex's states functionality.
+2. Your code will probably be checked manually. In order to achieve a high grade, you should make sure
+the action (of the pattern) is as short as possible. Long or complex code (e.g., string manipulation)
+implies you did not use the full power of Flex (which will reflect in a lower grade).
+3. You can get some preliminary help at:
+    1. Flex Examples: [2] -> Example #6: http://comsci.liu.edu/murali/lexyacc/Main.htm
+    2. Compiler Design Using Flex And Yacc, ch. 3.7, p.30
+    3. http://dinosaur.compilertools.net/flex/flex_11.html#SEC11
+4. You may consult others (friends, internet, etc...) but copying or communal work is forbidden. Please
+do not plagiaries. We make all effort to catch such cases.
+5. Some characters are different between Linux and Windows OS (e.g., EOL). Thus, when you write
+your own test files, don't forget to `dos2unix` when migrating them from your Win platform to u2 Linux.
+6. Remember that your work will be checked (after the deadline) against tougher test files. Therefore,
+make sure to write your own (malicious) test files.
+
+If you have any confusion 
+
+<blockquote>
+<h3>Submission Notes</h3>
+<li>Assignment name: Ex2.
+<li>Assignment weight: 24%.
+<li>The assignment should run on the department computer: u2.
+<li>Submission via [submit system](submit.cs.biu.ac.il).
+<li>You must supply (at least) the following files: makefile, ex2.lex.
+<li>At the head of your Flex/Bison files, add a remark with your: name, ID, group, user-name.
+<li>The running executable must bear the name: a.out.
+</blockquote>
