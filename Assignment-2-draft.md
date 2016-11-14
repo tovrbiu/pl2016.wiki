@@ -162,6 +162,16 @@ If the input contains error, only the first error is printed, according to the f
 
 ### Duplicate variable. Print: "Duplicate variable"
 
+Input
+```css
+$x: aaa;
+$x: bbb;
+```
+Output
+```
+Duplicate variable
+```
+
 ### Unknown command. Print: "Unknown command"
 
 Input
@@ -173,7 +183,7 @@ Output
 Unknown command
 ```
 
-### Invalid VAR/IMPORT/MIXIN/INCLUDE command. Print "Invalid <COMMAND> command", where command is either VAR/IMPORT/MIXIN/INCLUDE.
+### Invalid VAR/IMPORT/MIXIN/INCLUDE command. Print "Invalid <COMMAND> command", where command is either IMPORT/MIXIN/INCLUDE.
 
 Input
 ```css
