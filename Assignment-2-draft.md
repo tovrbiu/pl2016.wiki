@@ -103,11 +103,11 @@ body {
 In this assignment you do not actually need to include files, instead, you just need to check that the import command syntax is legal whenever used. Hence, the affect on the output (for a legal import) will only be to erase the import command from the output (i.e. the part that starts from @import up to the ending semi-colon), or to report on error in case of invalid syntax.
 
 Import syntax:
-`@import NEWSS NAME WSS` ;
+`@import NEWSS NAME WSS ;`
 
 **Mixin/Include**
 
-Mixin command lets you define a parameterized block, that can be further used by include commands.
+Mixin command lets you define a parameterized block, that can be later on be used by include commands.
 
 Input (Sass):
 ```css
@@ -138,18 +138,18 @@ Mixin command syntax:
 
 CONTENT here is a non-empty sequence of any character, other than "}".
 
->Note: you may also assume `CONTENT` does not contain '@' or other variable declaration, other than the formal parameter to the block. In short, you don't need to check content legality of CONTENT.
+>Note: you may also assume `CONTENT` does not contain '@' or other variable declarations, other than the formal parameter to the block. In short, you don't need to check Sass content legality of CONTENT.
 
 Include command syntax:
 
 @include WSS NAME WSS ( VAL ) WSS ;
 
-VAL here is a non empty sequence of a-z A-Z 0-9.
+VAL here is a non empty sequence of `a-z A-Z 0-9`.
 
 ## Output
 
-In case of a valid Saas, you will output the processed file to the standard output. Other than the aforementioned substitution/erase, you output any other text as is.  
-> Note: even if a Saas file is valid, it may be that the produced file is invalid CSS. You don't need to check the validity of the produced CSS. For example, the following is a legal Saas file, though it produces invalid CSS file.
+In case of a valid Saas, you will output the processed file to the standard output. Your output will copy the source text as is, except for the substitutions/erases you need to perform, as explained earlier.
+> Note: even if a Saas file is valid, it may be produce invalid CSS. You **don't need** to check for the validity of the produced CSS. For example, the following is a legal Saas file, though it produces invalid CSS file.
 ```css
 body {
   font: 100% $font-stack;
@@ -159,16 +159,6 @@ body {
 
 If the input contains error, only the first error is printed, according to the following rules:
 
-### Bad variable. Print: "Bad variable name"
-
-Input
-```css
-$xyz?
-```
-Output
-```
-Bad variable name
-```
 
 ### Duplicate variable. Print: "Duplicate variable"
 
@@ -207,6 +197,16 @@ Output
 ```
 Unknown variable
 ```
+
+Input
+```css
+$xy?z
+```
+Output
+```
+Unknown variable
+```
+> The variable here is `xy`, since `?` is not part of the pattern.
 
 ## General Notes
 
