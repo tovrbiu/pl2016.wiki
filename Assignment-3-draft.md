@@ -1,4 +1,6 @@
 
+Due December 13, 2016 at 11pm
+
 <blockquote>
 <h3>Submission Notes</h3>
 <li>Assignment name: Ex3
