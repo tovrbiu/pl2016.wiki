@@ -176,7 +176,7 @@ Duplicate variable
 
 Input
 ```css
-@import1
+@improt
 ```
 Output
 ```
