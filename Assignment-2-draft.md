@@ -15,15 +15,15 @@ Due November 24, 2016 at 11pm
 
 ## Introduction
 
-In this assignment you will write preprocessor that converts CSS to Sass (i.e. transpiler - source-to-source compiler). 
+In this assignment you will write a preprocessor that converts CSS to Sass (i.e. transpiler - source-to-source compiler). 
 
-**Background**: CSS (Cascading Style Sheets) is a style sheet language, and an important technology for websites, where its purpose is to describe the visual style of HTML document. Sass extends CSS and provides additional features that don't exists in CSS, however, as it cannot be used directly in websites, it needs to be translated to a standard CSS file. The preprocessor you will write will only support a subset of Saas features. 
+**Background**: CSS (Cascading Style Sheets) is a style sheet language, and an important technology for websites, where its purpose is to describe the visual style of HTML documents. Sass extends CSS and provides additional features that don't exists in CSS, however, as it cannot be used directly in websites, it needs to be translated to a standard CSS file. The preprocessor you will write will only support a subset of Saas features. 
 >Note: No prior knowledge in CSS/Sass is required for this assignment.
 
 **Goals**: The goals in this assignment:
 
 1. Practice flex & flex-automata.
-2. Understand the power and limitation when parsing using regex/automata.
+2. Understand the power and limitation when parsing using regex/flex-automata.
 
 ## Description
 
@@ -39,7 +39,7 @@ In this assignment you will write preprocessor that converts CSS to Sass (i.e. t
 
 **Variables**
 
-Allow to store style information in a variable and to reuse the stored information throughout the stylesheet document.
+Using variables allows to store style information in a variable, and to reuse the stored information throughout the stylesheet document.
 
 Example:
 
@@ -78,7 +78,7 @@ Import allows to include other Saas files into a Saas file.
 
 Input (Sass):
 ```css
-// this file will import a file named 'reset' to this file
+// this file will import a file named 'reset' into this file
 
 @import 'reset';
 
@@ -100,10 +100,10 @@ body {
 }
 ```
 
-In this assignment you do not actually need to include files, just check that the import command syntax is legal whenever used. Hence, the affect on the output (for a legal import) will only be to erase the import command from the output (i.e. the part that starts from @import up to the ending semi-colon), or to report on error in case of invalid syntax.
+In this assignment you do not actually need to include files, instead, you just need to check that the import command syntax is legal whenever used. Hence, the affect on the output (for a legal import) will only be to erase the import command from the output (i.e. the part that starts from @import up to the ending semi-colon), or to report on error in case of invalid syntax.
 
 Import syntax:
-@import NEWSS 'NAME' WSS ;
+`@import NEWSS NAME WSS` ;
 
 **Mixin/Include**
 
