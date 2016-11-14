@@ -6,7 +6,7 @@ Due December 13, 2016 at 11pm
 <li>Assignment name: Ex3
 <li>Assignment weight: 24%
 <li>The assignment should run on the department computer: u2
-<li>Submission via `submit` system (submit.cs.biu.ac.il).
+<li>Submission via <a href="https://submit.cs.biu.ac.il" target="_blank">submit system</a>.
 <li>You must supply (at least) the following files: makefile, ex3.lex ex3.y
 <li>At the head of your Flex/Bison files, add a remark with your: name, ID, group, user-name
 <li>The running executable must bear the name: a.out
