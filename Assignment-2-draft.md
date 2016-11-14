@@ -103,7 +103,7 @@ body {
 In this assignment you do not actually need to include files, instead, you just need to check that the import command syntax is legal whenever used. Hence, the affect on the output (for a legal import) will only be to erase the import command from the output (i.e. the part that starts from @import up to the ending semi-colon), or to report on error in case of invalid syntax.
 
 Import syntax:
-`@import NEWSS NAME WSS ;`
+`@import NEWSS ' NAME ' WSS ;`
 
 **Mixin/Include**
 
