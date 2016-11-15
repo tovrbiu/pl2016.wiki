@@ -238,6 +238,18 @@ string replaceAll(string str, const string& from, const string& to) {
 }
 ```
 
+For your make file you can use:
+```make
+a.out: lex.yy.c
+	g++ lex.yy.c
+
+lex.yy.c: clean
+	flex ex2.lex
+	
+clean:
+	rm -f *.out *.c
+```
+
 Notes:
 
 1. You must use Flex's states functionality.
