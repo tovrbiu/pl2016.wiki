@@ -151,6 +151,7 @@ VAL here is a non empty sequence of `a-z A-Z 0-9`.
 In case of a valid Saas, you will output the processed file to the standard output. Your output will copy the source text as is, except for the substitutions/erases you need to perform, as explained earlier.
 > Note: even if a Saas file is valid, it may be produce invalid CSS. You **don't need** to check for the validity of the produced CSS. For example, the following is a legal Saas file, though it produces invalid CSS file.
 ```css
+$font-stack:    Helvetica, sans-serif;
 body {
   font: 100% $font-stack;
   color: $primary-color: #333;
