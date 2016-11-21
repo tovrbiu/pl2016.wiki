@@ -142,7 +142,7 @@ CONTENT here is a non-empty sequence of any character, other than "}".
 
 Include command syntax:
 
-@include WSS NAME WSS ( VAL ) WSS ;
+@include NEWSS NAME WSS ( VAL ) WSS ;
 
 VAL here is a non empty sequence of `a-z A-Z 0-9`.
 
