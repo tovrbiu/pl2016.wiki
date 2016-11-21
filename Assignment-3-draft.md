@@ -53,7 +53,7 @@ A sequence of digits (at least one). For example: `13`. If the sequence's length
 Remarks:
 
 1. `^` is power operator (e.g. `2^3 = 8`). You can assume the exponent is always positive integer (including `0`). 
-2. `~, $` operations are the equivalent of `--`, `++` in C/C++, respectively. Can operate only on variables (applying `~, $` on a non-variable is an error). The `~, $` operations can be used in pre/post form, as in C/C++.
+2. `~, $` operations are the equivalent of `--`, `++` in C/C++, respectively. Can operate only on variables (applying `~, $` on a non-variable is an error). The `~, $` operations can be used in pre/post forms, as in C/C++.
 3. For the comparison and logical operations integral, value `!=0` means **true** and `==0` **false**.
 4. In `/` (division) you need to check for zero division. Also, always use floor for division (e.g. `2/3 = 0`).
 5. Evaluating Boolean arithmetic is according to short circuit rule
@@ -87,9 +87,9 @@ A sequence of ascii characters enclosed by doublequotes (`"`).
 "@#$ _ %% xyz"
 ```
 
-### Escape Sequences
+### Escape Sequences (Bonus)
 
-A character preceded by a backslash (`\`) is an escape sequence and has a special meaning. For example, `\n` in a string inserts a newline, `\t` inserts tab, etc. You will need to implement only the escape of `"` (by `"\`), and the escape for backslash `\` itself (by `\\`). All other escape sequences (`\n`, `\t`, etc.) will be considered as errors.
+A character preceded by a backslash (`\`) is an escape sequence and has a special meaning. For example, `\n` in a string inserts a newline, `\t` inserts tab, etc. You will need to implement only the escape of `"` (by `\"`), and the escape for backslash `\` itself (by `\\`). All other escape sequences (`\n`, `\t`, etc.) will be considered as errors.
 
 ```javascript
 """                  // error!
@@ -124,6 +124,9 @@ A character preceded by a backslash (`\`) is an escape sequence and has a specia
 "abccde" =~ "c"             // = 2
 "I like ice cream" =~ "ice" // = 8
 "abccde" =~ "f"             // = -1
+2^"abcd"=~"d"               // = 8
+2^2^"abcd"=~"d"             // = 256
+2^"a"                       // error!
 ```
 
 Remarks: 
