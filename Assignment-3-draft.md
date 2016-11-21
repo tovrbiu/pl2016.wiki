@@ -122,7 +122,7 @@ A character preceded by a backslash (`\`) is an escape sequence and has a specia
 ^"abc"[0]                   // = "c"
 ^("abc"[0])                 // = "a"
 "abccde" =~ "c"             // = 2
-"I like ice cream" =~ "ice" // = 8
+"I like ice cream" =~ "ice" // = 7
 "abccde" =~ "f"             // = -1
 2^"abcd"=~"d"               // = 8
 2^2^"abcd"=~"d"             // = 256
@@ -229,7 +229,7 @@ m["x"]                         // = 99
 m["x"] = 101                   // m = {x:101}
 m["x"]                         // = 101
 m.x                            // = 101
-m["y"] = 15                    // m = {x:101, y:15} (y is a new variable)
+m["y"] = 15                    // m = {x:101, y:15} (y is a new key)
 m["y@#$Z"] = 88                // m = {x:101, y:15, y@#$Z:88}
 ```
 > Trying to get the value for a key that does not exist in a map is an error.
@@ -240,6 +240,8 @@ m["y@#$Z"] = 88                // m = {x:101, y:15, y@#$Z:88}
 var m = {x:99}                 // m = {x:99}
 m["x"]++                       // = 99
 m                              // m = {x:100}
+++m["x"]                       // = 101
+m["x"]                         //  m = {x:101}
 ```
 
 **Destructuring assignment (bonus)**
@@ -340,18 +342,6 @@ An error may occur on:
 Commands that produce feedback are printed regularly, until an error is discovered. On the first error, just print `error` and exit.
 
 ## More Examples
-
-Input:
-```javascript
-1==1
-1==1+9
-```
-
-Output:
-```javascript
-it:Int=1
-it:Int=0
-```
 
 Input:
 ```javascript
