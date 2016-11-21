@@ -21,7 +21,7 @@ You will practice in this assignment with flex and bison. Most of the work of th
 * EOF - End of file
 * EOL - End of line `\n` (newline)
 * WS - white space: space ` `, tab or `\n`
-* VARNAME - a sequence that starts with `a-z A-Z _` that followed by zero or more `a-z A-Z 0-9 _`
+* VARNAME - a sequence that starts with `a-z A-Z _` that followed by zero or more `a-z A-Z 0-9`
 
 # Types
 
@@ -345,7 +345,7 @@ lex.yy.c: ex3.lex ex3.tab.h
 	flex ex3.lex
 
 ex3.tab.c ex3.tab.h: clean
-	bison -d -v ex3.y
+	bison -d ex3.y
 
 clean:
 	rm -f *.h *.c *.o  *.exe
