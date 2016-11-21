@@ -142,7 +142,7 @@ Remarks:
 
 ## Map
 
-Map/Dictionary/Associative array is collection which consists pairs of key and value. In this assignment keys will be restricted to String and the values to Integer.
+Map/Dictionary/Associative array is collection which consists pairs of key and value. In this assignment keys will be restricted to String and values to Integer.
 
 ```javascript
 {} // empty map
@@ -155,22 +155,22 @@ A map can't have duplicate keys.
 {a:1, b:2, a:3}  // error!
 ```
 
-In the initialization form of maps, the names for the keys have the same limitation as for variable names, i.e. only variable names syntax for map's keys is allowed. For example, the following is an error.
+In the initialization form of maps, the names for the keys have the same limitation as for variable names, i.e. only variable names syntax for map's keys is allowed. For example, the following is an error since `$` cannot be used for a variable name.
 ```javascript
 {a$b:1}
 ```
-As we shall see later, the string `"a$b"` can be used as a key, but only when using the subscript operator.
+As we shall see later, the string `"a$b"` actually can be used as a key in a map, but only when using the subscript operator.
 
 ## Variables
 
-Any expressions can be stored into variables. The language is strongly-typed.
+Any expressions can be stored into variables. Our language is strongly-typed.
 
 The syntax for declaring a variable is
 ```javascript 
 var <VARNAME> = expr
 ```
 
-> Notice that in our syntax, upon declaration the variable must be initialized with a value.
+> Notice that in our syntax, upon declaration, a variable *must* be initialized with a value.
 
 Right-hand ```expr``` might be of type `Int`, `String` or `Map`. The type of the variable is the same as the type of the expression. A variable can be declared only once.
 
@@ -195,7 +195,7 @@ var     z:String     =    1         // OK - automatic casting from Int to String
 
 The syntax for variable assignment is: 
 `<VARNAME> = expr` 
-Notice that in assignment the left-hand side variable must be previously declared and its type must match the type of the right-hand side expression.
+Notice that in an assignment the left-hand side variable must be previously declared and its type also must match the type of the expression on the right-hand side.
 
 ```javascript
 var x:int = 99
@@ -217,9 +217,9 @@ m.a                         // = 1
 m.a = 5 * 5                 // m = {a:25}
 ```
 
-Using dot you can only get/set values in a map that their name restricted to variable name syntax (e.g. `m.x#b` is invalid, even if the map `m` contains `m.x#b` as a key). 
+The dot operator allows us only to get/set values in a map, which their name adhere to variable name syntax (e.g. `m.x#b` is invalid, even if the map `m` contains `x#b` as one of its keys). 
 
-With the subscript operation a key can be any sequence of ascii  characters (excluding WS and newline).
+With the subscript operator a key can be any string.
 
 **Subscript operator**
 
@@ -241,9 +241,10 @@ Whitespace ` ` (space) or `\t` (tab) are ignored (only useful to separate tokens
 
 ## Output
 
-Each line of an expression or statement ends by `\n` or `;`. Only lines that are ended with `\n` are outputted. Expressions that end with `;` are not outputted even if after `;` a `\n` is followed. Empty lines that contain only `\n` or `;` are OK (no error and no feedback).
+Expressions and statements end by `\n` or `;`. Only expressions/statements that are ended with `\n` are outputted. Expressions that end with `;` are not outputted, even if after `;` a `\n` is followed. Empty lines that contain only `\n` or `;` are OK (no error and no feedback).
 
-The format for output:
+The format for the outputs:
+
 1.  For expressions: `it:<TYPE>=<EXPRESSION>`
 2.  For variables declaration/assignment:`<VARNAME>:<TYPE>=<EXPRESSION>`
 
