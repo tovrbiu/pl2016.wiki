@@ -343,6 +343,18 @@ Commands that produce feedback are printed regularly, until an error is discover
 
 Input:
 ```javascript
+1==1
+1==1+9
+```
+
+Output:
+```javascript
+it:Int=1
+it:Int=0
+```
+
+Input:
+```javascript
 var x = 0
 $x && $x; x
 ```
