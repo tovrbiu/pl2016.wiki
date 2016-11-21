@@ -329,6 +329,27 @@ Output:
 it:Int=1
 ```
 
+You can use the following makefile
+```make
+ex3: lex.yy.o ex3.tab.o
+	g++ ex3.tab.o lex.yy.o -o ex3.exe
+
+ex3.tab.o: ex3.tab.c
+	g++ -c ex3.tab.c
+
+lex.yy.o: lex.yy.c
+	g++ -c lex.yy.c
+
+lex.yy.c: ex3.lex ex3.tab.h
+	flex ex3.lex
+
+ex3.tab.c ex3.tab.h: clean
+	bison -d -v ex3.y
+
+clean:
+	rm -f *.h *.c *.o  *.exe
+```
+
 <blockquote>
 <h3>General Notes</h3>
 <li>You can use (and it's recommended) C/C++ standard libraries (e.g. C++ STL: string, set, map,
