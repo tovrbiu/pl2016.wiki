@@ -250,7 +250,7 @@ The syntax for destructuring assignment is:
 
 `{VAR-1, VAR-2, VAR-3, ...} = <map expression>`
 
-Where VAR-i is a legal variable name
+Where `VAR-i` is a legal variable name
 
 ```javascript
 var m = {a:1, b:2, c:3}        // m = {a:1, b:2, c:3} 
@@ -261,6 +261,7 @@ b                              // = 2
 {d} = m                        // error, m has no member for 'd'
 var c = "a"                    // c="a"
 {c} = m                        // error, type mismatch
+{} = m                         // OK, nothing happens
 ```
 
 ## Whitespace
