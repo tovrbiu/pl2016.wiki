@@ -41,7 +41,7 @@ A sequence of digits (at least one). For example: `13`. If the sequence's length
 | Priority   |  Character    |  Description                        | Association |
 |:----------:|:--------------|:------------------------------------|:-----------:|
 | Highest    |  ()           | Grouping                            |             |
-|            |  ~ $          | self decrement (~) / incremeant ($) |             |
+|            |  ~ $          | self decrement (~) / increment ($) |             |
 |            | ^             | Power                               |   right     |
 |            | - +           | Unary operations                    |             |
 |            | * /           | Multiplication, division            |   left      |
@@ -232,8 +232,36 @@ m.x                            // = 101
 m["y"] = 15                    // m = {x:101, y:15} (y is a new variable)
 m["y@#$Z"] = 88                // m = {x:101, y:15, y@#$Z:88}
 ```
-
 > Trying to get the value for a key that does not exist in a map is an error.
+
+**self increment/decrement operator for map's members (bonus)**
+
+```javascript
+var m = {x:99}                 // m = {x:99}
+m["x"]++                       // = 99
+m                              // m = {x:100}
+```
+
+**Destructuring assignment (bonus)**
+
+Destructuring assignment allows to extract or to assign values to variables out of a map.
+
+The syntax for destructuring assignment is:
+
+`{VAR-1, VAR-2, VAR-3, ...} = <map expression>`
+
+Where VAR-i is a legal variable name
+
+```javascript
+var m = {a:1, b:2, c:3}        // m = {a:1, b:2, c:3} 
+var a = 5                      // a = 5
+{a,b} = m                      // a = 1, b=2 (b is a new int variable)
+a                              // = 1
+b                              // = 2
+{d} = m                        // error, m has no member for 'd'
+var c = "a"                    // c="a"
+{c} = m                        // error, type mismatch
+```
 
 ## Whitespace
 
@@ -281,12 +309,12 @@ x:String="ab"
 
 **Print Map Expression/Variable**
 
-For Maps expressions, we print maps content, such that entries are sorted lexicographic by map's keys names.
+For Maps expressions, we print maps content, such that entries are sorted by lexicographical order according to map's keys names.
 
 Input:
 ```javascript
-it:Map={a:14,b:1}
-x:Map={}
+{b:1,a:14}
+var x = {}
 ```
 
 Output:
@@ -297,12 +325,13 @@ x:Map={}
 
 ## Handling Errors
 
-Error may occur on:
+An error may occur on:
 
 * Illegal syntax (discovered by flex/bison)
 * Duplicate declaration of a variable
-* Using undefined variable in expression or assignment
-* Left-hand side variable type does not match right-hand side expression
+* Variable declaration without initialization
+* Using undefined variable in expressions or assignments
+* The type of a variable on the Left-hand side does not match the right-hand side expression
 * Zero division
 * Out of bound range/get/set
 * Any other error specified earlier in the assignment
