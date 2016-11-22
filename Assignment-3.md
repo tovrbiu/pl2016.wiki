@@ -337,7 +337,7 @@ An error may occur on:
 * The type of a variable on the Left-hand side does not match the right-hand side expression
 * Zero division
 * Out of bound range/get/set
-* Any other error specified earlier in the assignment
+* Any other error specified/implied earlier in the assignment
 
 Commands that produce feedback are printed regularly, until an error is discovered. On the first error, just print `error` and exit.
 
