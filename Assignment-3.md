@@ -238,9 +238,9 @@ m["y@#$Z"] = 88                // m = {x:101, y:15, y@#$Z:88}
 
 ```javascript
 var m = {x:99}                 // m = {x:99}
-m["x"]++                       // = 99
+m["x"]$                        // = 99
 m                              // m = {x:100}
-++m["x"]                       // = 101
+$m["x"]                        // = 101
 m["x"]                         //  m = {x:101}
 ```
 
@@ -318,12 +318,14 @@ Input:
 ```javascript
 {b:1,a:14}
 var x = {}
+x.a = 5
 ```
 
 Output:
 ```javascript
 it:Map={a:14,b:1}
 x:Map={}
+x:Map={a:5}
 ```
 
 ## Handling Errors
@@ -369,7 +371,7 @@ it:Int=1
 You can use the following makefile
 ```make
 ex3: lex.yy.o ex3.tab.o
-	g++ ex3.tab.o lex.yy.o -o ex3.exe
+	g++ ex3.tab.o lex.yy.o -o a.out
 
 ex3.tab.o: ex3.tab.c
 	g++ -c ex3.tab.c
