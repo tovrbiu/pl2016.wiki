@@ -325,7 +325,7 @@ Output:
 ```javascript
 it:Map={a:14,b:1}
 x:Map={}
-x:Map={a:5}
+a:Int=5
 ```
 
 ## Handling Errors
