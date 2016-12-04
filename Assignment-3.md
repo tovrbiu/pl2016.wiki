@@ -198,7 +198,7 @@ The syntax for variable assignment is:
 Notice that in an assignment the left-hand side variable must be previously declared and its type also must match the type of the expression on the right-hand side.
 
 ```javascript
-var x:int = 99
+var x:Int = 99
 var y = 100
 x = 15              // now x equals to 15
 y = 16              // OK, the type of 'y' is int
