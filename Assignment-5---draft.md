@@ -86,7 +86,7 @@ Examples:
 
 ## Problems Set 2
 
-In this problems sets you will need to implement functions that represents infinite sequence. Two related functions for sequences are `hd` and `tail`:
+In this problems sets you will need to implement functions that represents some infinite sequences. Our sequences have two complementing functions:
 * `hd` - gets a sequence, and returns the head of the sequence.
 * `tail` function - gets a sequence, and returns a sequence that represent the rest of the sequence. 
 
@@ -96,7 +96,7 @@ Also remember that you are not allowed to use imperative commands (thus you cann
 
 ### Function: `seq`
 * Input: `n` (integer number).
-* Output: a function that represents the sequence: `n, n + 1, n + 2, n + 3, ...`
+* Output: A function that represents the sequence: `n, n + 1, n + 2, n + 3, ...`
 
 Examples:
 ```scheme
@@ -112,5 +112,38 @@ Examples:
 (hd (tail s3)) ;; -14
 ``` 
 
-Notice that the output of `hd`, `tail` and `seq` is not given explicitly. Your implementation for the functions should match the specification as explained here.
+Notice that the output of `hd`, `tail` and `seq` is not given explicitly, only your implementation for the functions should match the `seq` specification.
 
+### Function: `seq-gen`
+* Input: `u` (any type), `g` - function that generates the next number of the sequence.
+* Output: A function that represents the sequence: `u, g(u), g(g(u)), g(g(g(u))), ...`
+
+Examples:
+```scheme
+(define s1 (seq-gen 3 (lambda (n) (- n 1)))) ;; the sequence 3, 2, 1, 0, ...
+(define s2 (seq-gen 2 (lambda (n) (* n n)))) ;; the sequence 2, 4, 16, 64, ...
+(hd s1) ;; 3
+(hd (tail s1)) ;; 2
+(hd (tail (tail s1))) ;; 1
+
+(hd s2) ;; 2
+(hd (tail s2)) ;; 4
+(hd (tail (tail s2))) ;; 16
+``` 
+
+### Function: `cyclic-seq`
+* Input: `ls` (nonempty list of any type). 
+* Output: Let `n` be the length of `ls`, and let `ls[i]` be the ith element in `'s`. The output is a function that represents the sequence: `ls[0], ls[1], ls[2], ..., ls[n-1], ls[0], ls[1], ...`
+
+Examples:
+```scheme
+(define s1 (seq-gen 3 (lambda (n) (- n 1)))) ;; the sequence 3, 2, 1, 0, ...
+(define s2 (seq-gen 2 (lambda (n) (* n n)))) ;; the sequence 2, 4, 16, 64, ...
+(hd s1) ;; 3
+(hd (tail s1)) ;; 2
+(hd (tail (tail s1))) ;; 1
+
+(hd s2) ;; 2
+(hd (tail s2)) ;; 4
+(hd (tail (tail s2))) ;; 16
+``` 
