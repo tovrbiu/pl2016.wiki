@@ -15,7 +15,7 @@ Due January 5, 2017 at 11pm
 
 In all the functions you will need to implement, you don't need to check the validity of the arguments for the functions. If for example, it's written that the input for the function is integer number greater than zero, then your function will be tested with such inputs.
 
-## Problem Sets 1
+## Problems Set 1
 
 ### Function: `starts-with`
 * Input: `prefix` (string), `str` (string).
@@ -82,4 +82,24 @@ Examples:
 (ascsort '(1 6 -4 5 12 7))  ;;(-4 1 5 6 7 12)
 (descsort '(1 6 -4 5 12 7)) ;;(12 7 6 5 1 -4) 
 (charsort '(#\x #\a #\g #\i #\w #\s)) ;;(#\a #\g #\i #\s #\w #\x)
+``` 
+
+## Problems Set 2
+
+In this problems sets you will need to implement functions that represents infinite sequence. Two related functions for sequences are `hd` and `tail`:
+* `hd` - gets a sequence, and returns the head of the sequence.
+* `tail` function - gets a sequence, and returns a sequence that represent the rest of the sequence. 
+You will need to implement the functions `hd` and `tail` (which should be extremely trivial, if you are doing it right). Notice that the same implementation of `hd` and `tail` is used for all kinds of sequences.
+Remember that you are not allowed to use imperative commands (thus you cannot rely on some mutable global state), so you will have to think how accomplish this task in the "functional way" (BTW, your code for the sequences should be short: 1-2 lines per each). 
+
+### Function: `seq`
+* Input: `n` (integer number).
+* Output: a sequence that represents: `n, n + 1, n + 2, n + 3, ...`
+
+Examples:
+```scheme
+(starts-with "" "bazinga!")    ;; true
+(starts-with "baz" "bazinga!") ;; true
+(starts-with "bazinga!!" "bazinga!") ;; false
+(starts-with "badinga!!" "bazinga!") ;; false
 ``` 
