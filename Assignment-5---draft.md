@@ -89,17 +89,28 @@ Examples:
 In this problems sets you will need to implement functions that represents infinite sequence. Two related functions for sequences are `hd` and `tail`:
 * `hd` - gets a sequence, and returns the head of the sequence.
 * `tail` function - gets a sequence, and returns a sequence that represent the rest of the sequence. 
-You will need to implement the functions `hd` and `tail` (which should be extremely trivial, if you are doing it right). Notice that the same implementation of `hd` and `tail` is used for all kinds of sequences.
-Remember that you are not allowed to use imperative commands (thus you cannot rely on some mutable global state), so you will have to think how accomplish this task in the "functional way" (BTW, your code for the sequences should be short: 1-2 lines per each). 
+
+You will need to implement the functions `hd` and `tail` (which should be extremely trivial, if you are doing it right). Notice that `hd` and `tail` are implemented once, and will be used for all sequences.
+
+Also remember that you are not allowed to use imperative commands (thus you cannot rely on some mutable global state), so you will have to think how accomplish this task in the "functional way" (BTW, your code for the sequences should be short: 1-2 lines per each). 
 
 ### Function: `seq`
 * Input: `n` (integer number).
-* Output: a sequence that represents: `n, n + 1, n + 2, n + 3, ...`
+* Output: a function that represents the sequence: `n, n + 1, n + 2, n + 3, ...`
 
 Examples:
 ```scheme
-(starts-with "" "bazinga!")    ;; true
-(starts-with "baz" "bazinga!") ;; true
-(starts-with "bazinga!!" "bazinga!") ;; false
-(starts-with "badinga!!" "bazinga!") ;; false
+(define s (seq 3)) ;; the sequence 3, 4, 5, 6, ...
+(hd s) ;; 3
+(define s1 (tail s)) ;; the sequence 4, 5, 6, ...
+(hd s1) ;; 4
+(hd (tail s1)) ;; 5
+(define s2 (tail (tail (tail s1)))) ;; 7, 8, 9, ...
+(hd s2) ;; 7
+(hd (tail (tail (tail s2)))) ;; 10
+(define s3 (seq -15)) ;; the sequence -15, -14, -13, ...
+(hd (tail s3)) ;; -14
 ``` 
+
+Notice that the output of `hd`, `tail` and `seq` is not given explicitly. Your implementation for the functions should match the specification as explained here.
+
