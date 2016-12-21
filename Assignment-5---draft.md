@@ -39,7 +39,7 @@ Examples:
 (starts-with "" "bazinga!")    ;; true
 (starts-with "baz" "bazinga!") ;; true
 (starts-with "bazinga!!" "bazinga!") ;; false
-(starts-with "badinga!!" "bazinga!") ;; false
+(starts-with "badinga!" "bazinga!") ;; false
 ``` 
 
 ### Function: `sum-of-pairs-start-with`
