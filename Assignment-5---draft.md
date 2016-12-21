@@ -68,7 +68,7 @@ Examples:
 
 ### Function: `rotate`
 * Input: `ls` (list of any type), `n` (integer number >= 0).
-* Output: Returns a list, which is a `n` rotations of `ls` clock-wise. 
+* Output: Returns a list, which is an `n` rotations of `ls` clock-wise. 
 
 Examples:
 ```scheme
