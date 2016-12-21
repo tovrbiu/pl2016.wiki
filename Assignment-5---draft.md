@@ -26,7 +26,7 @@ In this assignment, you will be practicing Scheme language. Make sure to use the
 * In particular, you are **not allowed** to use `set!` operator (or any other imperative function), works that will use it **will not be checked**.
 * For the functions you need to write, you don't need to check the validity of the type or the number of
 arguments for your function. For example, if the function you write should receive a list of positive integers,
-you can assume that indeed it will receive a list of positive integers.
+you can assume that it indeed will receive a list of positive integers.
 
 ## Problems Set 1
 
