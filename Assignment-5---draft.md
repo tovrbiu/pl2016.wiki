@@ -32,7 +32,7 @@ you can assume that it indeed will receive a list of positive integers.
 
 ### Function: `starts-with`
 * Input: `prefix` (string), `str` (string).
-* Output: `true`, if `prefix` is a prefix of `str`, `false` otherwise.
+* Output: Returns `true`, if `prefix` is a prefix of `str`, `false` otherwise.
 
 Examples:
 ```scheme
@@ -44,7 +44,7 @@ Examples:
 
 ### Function: `sum-of-pairs-start-with`
 * Input: `prefix` (string), `ls` - list of pairs. The type of a pair (name, value) in `ls` is (string, number).
-* Output: The sum of values, for all pairs such that `prefix` is a prefix of their name.
+* Output: Returns the sum of values, for all pairs such that `prefix` is a prefix of their name.
 * Note: Multiple pairs in `ls` may have the same name.
 
 Examples:
@@ -56,7 +56,7 @@ Examples:
 
 ### Function: `zip`
 * Input: `ls1` (list of any type), `ls2` (list of any type).
-* Output: The corresponding pairs of the lists. If one list is shorter than the other, excess elements are discarded from the right end of the longer list.
+* Output: Returns the corresponding pairs of the lists. If one list is shorter than the other, excess elements are discarded from the right end of the longer list.
 
 Examples:
 ```scheme
@@ -68,7 +68,7 @@ Examples:
 
 ### Function: `rotate`
 * Input: `ls` (list of any type), `n` (integer number >= 0).
-* Output: a list, which is a `n` rotations of `ls` clock-wise. 
+* Output: Returns a list, which is a `n` rotations of `ls` clock-wise. 
 
 Examples:
 ```scheme
@@ -83,7 +83,7 @@ Examples:
 
 ### Function: `quicksort` (curried function)
 * Input: `comp` - a comparison function, that takes two argument `x` and `y` and returns negative number if `x<y`, zero if they are equal, and positive number otherwise.
-* Output: A sort function that takes a list, and sort its elements according to the given `comp` function.
+* Output: Returns a sort function that takes a list, and sort its elements according to the given `comp` function.
 * Note: You can assume a valid `comp` function and a valid list for your sort function.
 
 Examples:
@@ -129,7 +129,7 @@ Notice that the output of `hd`, `tail` and `seq` is not given explicitly, only y
 
 ### Function: `seq-gen`
 * Input: `u` (any type), `g` - function that generates the next number of the sequence.
-* Output: A function that represents the sequence: `u, g(u), g(g(u)), g(g(g(u))), ...`
+* Output: Returns a function that represents the sequence: `u, g(u), g(g(u)), g(g(g(u))), ...`
 
 Examples:
 ```scheme
@@ -146,7 +146,7 @@ Examples:
 
 ### Function: `cyclic-seq`
 * Input: `ls` (nonempty list of any type). 
-* Output: Let `n` be the length of `ls`, and let `ls[i]` be the ith element in `'s`. The output is a function that represents the sequence: `ls[0], ls[1], ls[2], ..., ls[n-1], ls[0], ls[1], ...`
+* Output: Let `n` be the length of `ls`, and let `ls[i]` be the ith element in `'s`. Returns a function that represents the sequence: `ls[0], ls[1], ls[2], ..., ls[n-1], ls[0], ls[1], ...`
 
 Examples:
 ```scheme
@@ -162,7 +162,7 @@ Examples:
 
 ### Function: `make-dictionary`
 * Input:.
-* Output: create an empty dictionary (a.k.a map/associative-array). 
+* Output: Returns an empty dictionary (a.k.a map/associative-array). 
 
 A dictionary stores key-value entries. The key is of type string, and the value is of any type (possibly, different entries can have different types for their values). 
 
