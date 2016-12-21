@@ -190,7 +190,7 @@ Examples:
 
 ### Function: `most-common-word`
 * Input: `str` (string).
-* Output: Returns the pair (word, number-of-occurrences), where `word` is the most common word in `str`. A word is a sequence of characters, excluding white-spaces.
+* Output: Returns the pair (w, number-of-occurrences), where `w` is the most common word (a word is a nonempty sequence of characters, excluding white-spaces) in `str`.
 
 The words in the input string are separated by ` ` (a single space). You can assume the words in `str` will always be separated by a single space, and it will not have preceding or succeeding spaces. In other words, you can assume the following structure for `str`: "W1 W2 W3 ... Wn", where Wi is a word. `str` will not be empty, but may contain only a single word. You may also assume, the most common word is unique (i.e no ties in the number of occurrences). 
 
@@ -200,4 +200,4 @@ Examples:
 (most-common-word "a dd a bb a bb cc bb bb aa") ;; ("bb" . 4)
 ``` 
 
-## Good luck!
+# Good luck!!
