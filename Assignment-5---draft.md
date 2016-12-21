@@ -83,8 +83,8 @@ Examples:
 
 ### Function: `quicksort` (curried function)
 * Input: `comp` - a comparison function, that takes two argument `x` and `y` and returns negative number if `x<y`, zero if they are equal, and positive number otherwise.
-* Output: Returns a sort function that takes a list, and sort its elements according to the given `comp` function.
-* Note: You can assume a valid `comp` function and a valid list for your sort function.
+* Output: Returns a sort function that takes a list, and sorts its elements according to the provided `comp` function.
+* Note: You can assume a valid `comp` function, and an appropriate list for your sort function.
 
 Examples:
 ```scheme
@@ -99,13 +99,13 @@ Examples:
 
 ## Q. 2
 
-In this problems sets you will need to implement functions that represents some infinite sequences. Our sequences have two complementing functions:
+In this question you will need to implement functions that represents some infinite sequences. For our sequences we have the following two complementing functions:
 * `hd` - gets a sequence, and returns the head of the sequence.
-* `tail` function - gets a sequence, and returns a sequence that represent the rest of the sequence. 
+* `tail` - gets a sequence, and returns a sequence that represent the rest of the sequence. 
 
-You will need to implement the functions `hd` and `tail` (which should be extremely trivial, if you are doing it right). Notice that `hd` and `tail` are implemented once, and will be used for all sequences.
+You will need to implement the functions `hd` and `tail` (which should be extremely trivial, if you are doing it right). Notice that `hd` and `tail` will have a single definition, that will be used throughout for all sequences.
 
-Also remember that you are not allowed to use imperative commands (thus you cannot rely on some mutable global state), so you will have to think how accomplish this task in the "functional way" (BTW, your code for the sequences should be short: 1-2 lines per each). 
+Also remember that you are not allowed to use imperative commands (thus you cannot rely on some mutable global state). You will have to think how accomplish this task in the "functional way" (your code for the sequences should be short: 1-2 lines per each). 
 
 ### Function: `seq`
 * Input: `n` (integer number).
@@ -118,17 +118,17 @@ Examples:
 (define s1 (tail s)) ;; the sequence 4, 5, 6, ...
 (hd s1) ;; 4
 (hd (tail s1)) ;; 5
-(define s2 (tail (tail (tail s1)))) ;; 7, 8, 9, ...
+(define s2 (tail (tail (tail s1)))) ;; the sequence: 7, 8, 9, ...
 (hd s2) ;; 7
 (hd (tail (tail (tail s2)))) ;; 10
 (define s3 (seq -15)) ;; the sequence -15, -14, -13, ...
 (hd (tail s3)) ;; -14
 ``` 
 
-Notice that the output of `hd`, `tail` and `seq` is not given explicitly, only your implementation for the functions should match the `seq` specification.
+Notice that the output of `hd`, `tail` and `seq` is not given explicitly, but your implementation for the functions should match the `seq` specification as given.
 
 ### Function: `seq-gen`
-* Input: `u` (any type), `g` - function that generates the next number of the sequence.
+* Input: `u` (any type), `g` - a function that generates the next number of the sequence.
 * Output: Returns a function that represents the sequence: `u, g(u), g(g(u)), g(g(g(u))), ...`
 
 Examples:
@@ -145,8 +145,8 @@ Examples:
 ``` 
 
 ### Function: `cyclic-seq`
-* Input: `ls` (nonempty list of any type). 
-* Output: Let `n` be the length of `ls`, and let `ls[i]` be the ith element in `'s`. Returns a function that represents the sequence: `ls[0], ls[1], ls[2], ..., ls[n-1], ls[0], ls[1], ...`
+* Input: `ls` (a nonempty list of any type). 
+* Output: Let `n` be the length of `ls`, and let `ls[i]` be the ith element in `ls`. Returns a function that represents the sequence: `ls[0], ls[1], ls[2], ..., ls[n-1], ls[0], ls[1], ...`
 
 Examples:
 ```scheme
@@ -161,41 +161,43 @@ Examples:
 ## Q. 3
 
 ### Function: `make-dictionary`
-* Input:.
+* Input: have no arguments.
 * Output: Returns an empty dictionary (a.k.a map/associative-array). 
 
 A dictionary stores key-value entries. The key is of type string, and the value is of any type (possibly, different entries can have different types for their values). 
 
 The operations of dictionary:
-* Given a dictionary `d`, to add a new key-value entry to `d`, we apply a pair of type (string, any-type) as an argument to `d`: `(define new-d (d (cons "a" 5)))`. The value that is bound to new-d is a new dictionary. It contains all entries of `d` plus the new entry `("a", 5)`. In case the dictionary already contains an entry with the same key, the old entry is replaced with the new one.
-* To get a the associated value to a key in a dictionary `d`, we apply the key (which is string) on `d`: `(d "a")`. If the dictionary contains the key its values is returned, otherwise a `'()` is returned (i.e. represents `null`). You may assume `'()` will never be given as a value for inserted entry.
-* To get all entries as list of pairs, we apply `d` with `'()`: `(d '())`.
+* Given a dictionary `d`, in order to add a new key-value entry to `d`, we apply a pair of type (string, any-type) as an argument to `d`: `(define new-d (d (cons "a" 5)))`. The value that is bound to `new-d` is a new dictionary. It contains all entries of `d` plus the new entry `("a", 5)`. In case the dictionary already has an entry with the same key, the old entry is replaced with the new one.
+* To get the associated value to a key in a dictionary `d`, we apply the key (which is string) on `d`, for example: `(d "a")`. If the dictionary contains the key, its values is returned, otherwise a `'()` is returned (i.e. `'()` represents `null`). You may assume `'()` will never be given as a value for an entry.
+* To get all entries of a dictionary `d` as list of pairs, we apply `d` with `'()`: `(d '())`.
 
-You can use the built-in functions `pair?` and `null?` in order to check if the argument is pair or an empty list, accordingly. You can also assume that the argument you will get could be only string, a pair of (string, any type) or `'()`.  
+You can use the built-in functions `pair?` and `null?` in order to check if the argument for your function is a pair or an empty list, accordingly. You can also assume that the argument you will get could only be one of the following: string, a pair of (string, any type) or `'()`.  
 
 Examples:
 ```scheme
-(define d (make-dictionary)) ;; create an empty dictionary
+(define d (make-dictionary)) ;; creates an empty dictionary (bind it to d)
 (define d1 (d (cons "a" 1))) ;; d1 is a dictionary with a single entry ("a", 1)
 (d1 "a") ;; = 1
-(define d2 (d1 (cons "b" 15))) ;; d2 is a dictionary with entries ("a", 1), ("b", 15)
+(define d2 (d1 (cons "b" 15))) ;; d2 is a dictionary with the entries ("a", 1), ("b", 15)
 (d2 "a") ;; = 1
 (d2 "b") ;; = 15
-(define d3 (d2 (cons "a" 66))) ;; d2 is a dictionary with entries ("a", 66), ("b", 15)
+(define d3 (d2 (cons "a" 66))) ;; d2 is a dictionary with the entries ("a", 66), ("b", 15)
 (d3 "a") ;; = 66
 (d3 '()) ;; = (("a" . 66) ("b" . 15))
-(define d4 (make-dictionary)) ;; create an empty dictionary
+(define d4 (make-dictionary)) ;; creates an empty dictionary (bind it to d4)
 ((d4 (cons "a" 99)) "a") ;; = 99
 ``` 
 
-### Function: `most-freq-word`
+### Function: `most-common-word`
 * Input: `str` (string).
-* Output: The word that is most frequent in the string. The returned value is (word, number-of-occurrences). 
+* Output: Returns the pair (word, number-of-occurrences), where `word` is the most common word in `str`. A word is a sequence of characters, excluding white-spaces.
 
-The words (a sequence of characters, excluding white-spaces) in the input string are separated by ` ` (a single space). You can assume the words in the string will always be separated by a single space, and the string will have not have preceding or succeeding spaces. In other words, you can assume the following string as "W1 W2 W3 ... Wn", where Wi is a word. The string will not be empty, but may contain only a single word. You may also assume, no ties for the maximum occurrences. 
+The words in the input string are separated by ` ` (a single space). You can assume the words in `str` will always be separated by a single space, and it will not have preceding or succeeding spaces. In other words, you can assume the following structure for `str`: "W1 W2 W3 ... Wn", where Wi is a word. `str` will not be empty, but may contain only a single word. You may also assume, the most common word is unique (i.e no ties in the number of occurrences). 
 
 Examples:
 ```scheme
-(most-freq-word "cat") ;; ("cat" . 1)
-(most-freq-word "a dd a bb a bb cc bb bb aa") ;; ("bb" . 4)
+(most-common-word "cat") ;; ("cat" . 1)
+(most-common-word "a dd a bb a bb cc bb bb aa") ;; ("bb" . 4)
 ``` 
+
+## Good luck!
