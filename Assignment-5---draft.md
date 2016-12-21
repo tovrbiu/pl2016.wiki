@@ -21,7 +21,7 @@ do not plagiaries. We make all eort to catch such cases.
 
 * You are allowed (and encouraged) to use the filter/map/reduce functions that were given in class.
 * You are also allowed to use [built-in functions](https://people.csail.mit.edu/jaffer/r5rs_8.html) for: string (all functions, excluding `substr`, e.g. `string->list`, `string=?`), char, integer and boolean. For pair/list you can use the following basic functions: `car`, `cdr` (incl. `cddr`, etc.), `cons`, `length`, `null?`, `pair?`, `list-ref`, `reverse`, `append`. Other built-in functions of scheme are not allowed.
-* In particular, you are **not allowed** to use set! operator (or any other imperative function), works that will use it will not be checked.
+* In particular, you are **not allowed** to use `set!` operator (or any other imperative function), works that will use it **will not be checked**.
 * For the functions you need to write, you don't need to check the validity of the type or the number of
 arguments for your function. For example, if the function you write should receive a list of positive integers,
 you can assume that indeed it will receive a list of positive integers.
