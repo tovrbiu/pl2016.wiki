@@ -13,16 +13,29 @@ Due January 5, 2017 at 11pm
 
 # Introduction
 
+In all the functions you will need to implement, you don't need to check the validity of the arguments for the functions.
 
 ## Problem Sets 1
 
-Function: 'starts-with'.
-Input: prefix:string, str:string
-Output: true, if str starts with prefix
-Example:
+### Function: `starts-with`
+* Input: `prefix` (string), `str` (string).
+* Output: `true`, if `prefix` is a prefix of `str`, `false` otherwise.
+
+Examples:
 ```scheme
 (starts-with "" "bazinga!")    ;; true
 (starts-with "baz" "bazinga!") ;; true
 (starts-with "bazinga!!" "bazinga!") ;; false
 (starts-with "badinga!!" "bazinga!") ;; false
+``` 
+
+### Function: `sum-of-pairs-start-with`
+* Input: `prefix` (string), `ls` - list of pairs, where a pair (name, value) is of type (string, number).
+* Output: The sum of values, for all pairs such that `prefix` is a prefix of their name.
+
+Examples:
+```scheme
+(sum-of-pairs-start-with "a" (list (cons "a" 1) (cons "b" 2) (cons "aa" 33) (cons "ca" 4))) ;; =34
+(sum-of-pairs-start-with "aa" (list (cons "a" 1) (cons "b" 2) (cons "aa" 33) (cons "ca" 4))) ;; =33
+(sum-of-pairs-start-with "aa" '()) ;; =0
 ``` 
