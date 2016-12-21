@@ -137,13 +137,40 @@ Examples:
 
 Examples:
 ```scheme
-(define s1 (seq-gen 3 (lambda (n) (- n 1)))) ;; the sequence 3, 2, 1, 0, ...
-(define s2 (seq-gen 2 (lambda (n) (* n n)))) ;; the sequence 2, 4, 16, 64, ...
-(hd s1) ;; 3
-(hd (tail s1)) ;; 2
-(hd (tail (tail s1))) ;; 1
+(define s (cyclic-seq '(1 2 3 4)))
+(hd s) ;; 1
+(hd (tail s)) ;; 2
+(hd (tail (tail (tail s)))) ;; 4
+(hd (tail (tail (tail (tail s))))) ;; 1
+(hd (tail (tail (tail (tail (tail s)))))) ;; 2
+``` 
 
-(hd s2) ;; 2
-(hd (tail s2)) ;; 4
-(hd (tail (tail s2))) ;; 16
+## Problems Set 3
+
+### Function: `make-dictionary`
+* Input:.
+* Output: create an empty dictionary (a.k.a map/associative-array). 
+
+A dictionary stores key-value entries. The key is of type string, and the value is of any type (possibly, different entries can have different types for their values). 
+
+The operations of dictionary:
+* Given a dictionary `d`, to add a new key-value entry to `d`, we apply a pair of type (string, any-type) as an argument to `d`: `scheme (define new-d (d (cons "a" 5)))`. The value that is bound to new-d is a new dictionary, that contains all entries of `d` with new additional entry `("a", 5)`. In case en entry with the same key exists, the old entry is replaced with the new one.
+* To get a the associated value to a key in a dictionary `d`, we apply the key (which is string) on `d`: `(d "a")`. If the dictionary doesn't contain the key, a `'()` is returned. you may assume `'()` will never be given as a value in one of the entries.
+* To get all entries as list of pairs, we apply `d` with `'()`: `(d '())`.
+
+You can use the functions `pair?` and `null?` in order to check if the argument is pair or empty list, accordingly. You can also assume the argument you will get could be only string, a pair of (string, any type) or `'()`.  
+
+Examples:
+```scheme
+(define d (make-dictionary)) ;; create an empty dictionary
+(define d1 (d (cons "a" 1))) ;; d1 is a dictionary with a single entry ("a", 1)
+(d1 "a") ;; = 1
+(define d2 (d1 (cons "b" 15))) ;; d2 is a dictionary with entries ("a", 1), ("b", 15)
+(d2 "a") ;; = 1
+(d2 "b") ;; = 15
+(define d3 (d2 (cons "a" 66))) ;; d2 is a dictionary with entries ("a", 66), ("b", 15)
+(d3 "a") ;; = 66
+(d3 '()) ;; = (("a" . 66) ("b" . 15))
+(define d4 (make-dictionary)) ;; create an empty dictionary
+((d4 (cons "a" 99)) "a") ;; = 99
 ``` 
