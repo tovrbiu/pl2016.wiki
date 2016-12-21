@@ -8,16 +8,18 @@ Due January 5, 2017 at 11pm
 <li>The assignment should run on the department computer: u2
 <li>Submission via <a href="https://submit.cs.biu.ac.il" target="_blank">submit system</a>.
 <li>You must supply the following file: Ex5.scm
-<li>At the end of your Ex5.scm file, you must add the following line:<br>
+<li>At the <b>end</b> of your Ex5.scm file, you must add the following line:<br>
 <b>(load "test.scm")</b>
 <li>See the published input/output examples. Your grade should be 100 on those. Later, when coming to
-grade you, we will use a diefferent, larger and much more vicious test files.
+grade you, we will use a different, larger and much more vicious test files.
 <li>You may consult others (friends, internet, etc...) but copying or communal work is forbidden. Please
-do not plagiaries. We make all effort to catch such cases.
-<li>At the head of your file, add a remark with your: name, ID, group, user-name
+do not plagiaries. We make all effort to catch such cases.
+<li>At the head of your file, add a remark with your: name, ID, group, user-name
 </blockquote>
 
-# General Notes
+## General Notes (please read carefully!)
+
+In this assignment, you will be practicing Scheme language. Make sure to use the `R5RS` dialect (as taught in class)
 
 * You are allowed (and encouraged) to use the filter/map/reduce functions that were given in class.
 * You are also allowed to use [built-in functions](https://people.csail.mit.edu/jaffer/r5rs_8.html) for: string (all functions, excluding `substr`, e.g. `string->list`, `string=?`), char, integer and boolean. For pair/list you can use the following basic functions: `car`, `cdr` (incl. `cddr`, etc.), `cons`, `length`, `null?`, `pair?`, `list-ref`, `reverse`, `append`. Other built-in functions of scheme are not allowed.
