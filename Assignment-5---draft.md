@@ -28,7 +28,7 @@ In this assignment, you will be practicing Scheme language. Make sure to use the
 arguments for your function. For example, if the function you write should receive a list of positive integers,
 you can assume that it indeed will receive a list of positive integers.
 
-## Problems Set 1
+## Q. 1
 
 ### Function: `starts-with`
 * Input: `prefix` (string), `str` (string).
@@ -97,7 +97,7 @@ Examples:
 (charsort '(#\x #\a #\g #\i #\w #\s)) ;;(#\a #\g #\i #\s #\w #\x)
 ``` 
 
-## Problems Set 2
+## Q. 2
 
 In this problems sets you will need to implement functions that represents some infinite sequences. Our sequences have two complementing functions:
 * `hd` - gets a sequence, and returns the head of the sequence.
@@ -158,7 +158,7 @@ Examples:
 (hd (tail (tail (tail (tail (tail s)))))) ;; 2
 ``` 
 
-## Problems Set 3
+## Q. 3
 
 ### Function: `make-dictionary`
 * Input:.
