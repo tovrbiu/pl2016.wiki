@@ -8,7 +8,7 @@ Due January 5, 2017 at 11pm
 <li>The assignment should run on the department computer: u2
 <li>Submission via <a href="https://submit.cs.biu.ac.il" target="_blank">submit system</a>.
 <li>You must supply the following file: Ex5.scm
-<li>At the end of your Ex6.scm file, you must add the following line:<br>
+<li>At the end of your Ex5.scm file, you must add the following line:<br>
 (load "test.scm")
 <li>See the published input/output examples. Your grade should be 100 on those. Later, when coming to
 grade you, we will use a diefferent, larger and much more vicious test files.
