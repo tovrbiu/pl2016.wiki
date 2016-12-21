@@ -13,7 +13,7 @@ Due January 5, 2017 at 11pm
 
 # Introduction
 
-In all the functions you will need to implement, you don't need to check the validity of the arguments for the functions.
+In all the functions you will need to implement, you don't need to check the validity of the arguments for the functions. If for example, it's written that the input for the function is integer number greater than zero, then your function will be tested with such inputs.
 
 ## Problem Sets 1
 
@@ -30,12 +30,56 @@ Examples:
 ``` 
 
 ### Function: `sum-of-pairs-start-with`
-* Input: `prefix` (string), `ls` - list of pairs, where a pair (name, value) is of type (string, number).
+* Input: `prefix` (string), `ls` - list of pairs. The type of a pair (name, value) in `ls` is (string, number).
 * Output: The sum of values, for all pairs such that `prefix` is a prefix of their name.
+* Note: Multiple pairs in `ls` may have the same name.
 
 Examples:
 ```scheme
 (sum-of-pairs-start-with "a" (list (cons "a" 1) (cons "b" 2) (cons "aa" 33) (cons "ca" 4))) ;; =34
 (sum-of-pairs-start-with "aa" (list (cons "a" 1) (cons "b" 2) (cons "aa" 33) (cons "ca" 4))) ;; =33
 (sum-of-pairs-start-with "aa" '()) ;; =0
+``` 
+
+### Function: `zip`
+* Input: `ls1` (list of any type), `ls2` (list of any type).
+* Output: The corresponding pairs of the lists. If one list is shorter than the other, excess elements are discarded from the right end of the longer list.
+
+Examples:
+```scheme
+(zip '(1 2) (list "a" "b")) ;; ((1 . "a") (2 . "b"))
+(zip '(1 2) (list "a"))     ;; ((1 . "a"))
+(zip '(1) (list "a" "b"))   ;; ((1 . "a"))
+(zip '() (list "a" "b"))   ;; ()
+``` 
+
+### Function: `rotate`
+* Input: `ls` (list of any type), `n` (integer number >= 0).
+* Output: a list, which is a `n` rotations of `ls` clock-wise. 
+
+Examples:
+```scheme
+(rotate '(1 2 3 4) 1) ;; (4 1 2 3)
+(rotate '(1 2 3 4) 2) ;; (3 4 1 2)
+(rotate '(1 2 3 4) 4) ;; (1 2 3 4)
+(rotate '(1 2 3 4) 5) ;; (4 1 2 3)
+(rotate '(1 2 3 4) 0) ;; (1 2 3 4)
+(rotate '(1 2 3 4) 23);; (2 3 4 1)
+(rotate '() 3) ;; ()
+``` 
+
+### Function: `quicksort` (curried function)
+* Input: `comp` - a comparison function, that takes two argument `x` and `y` and returns negative number if `x<y`, zero if they are equal, and positive number otherwise.
+* Output: A sort function that takes a list, and sort its elements according to the given `comp` function.
+* Note: You can assume a valid `comp` function and a valid list for your sort function.
+
+Examples:
+```scheme
+(define ascsort (quicksort (lambda (x y) (- x y)))) ;; will sort numbers in ascending order
+(define descsort (quicksort (lambda (x y) (- y x)))) ;; will sort numbers in descending order
+(define charsort (quicksort (lambda (x y) (- (char->integer x) (char->integer y))))) ;; will sort characters in ascending order. char->integer returns the ascii code of a character
+
+(ascsort '(1 6 -4 5 12 7))  ;;(-4 1 5 6 7 12)
+(descsort '(1 6 -4 5 12 7)) ;;(12 7 6 5 1 -4) 
+(charsort '(#\x #\a #\g #\i #\w #\s)) ;;(#\a #\g #\i #\s #\w #\x)
 ``` 
