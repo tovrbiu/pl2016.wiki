@@ -154,11 +154,11 @@ Examples:
 A dictionary stores key-value entries. The key is of type string, and the value is of any type (possibly, different entries can have different types for their values). 
 
 The operations of dictionary:
-* Given a dictionary `d`, to add a new key-value entry to `d`, we apply a pair of type (string, any-type) as an argument to `d`: `scheme (define new-d (d (cons "a" 5)))`. The value that is bound to new-d is a new dictionary, that contains all entries of `d` with new additional entry `("a", 5)`. In case en entry with the same key exists, the old entry is replaced with the new one.
-* To get a the associated value to a key in a dictionary `d`, we apply the key (which is string) on `d`: `(d "a")`. If the dictionary doesn't contain the key, a `'()` is returned. you may assume `'()` will never be given as a value in one of the entries.
+* Given a dictionary `d`, to add a new key-value entry to `d`, we apply a pair of type (string, any-type) as an argument to `d`: `(define new-d (d (cons "a" 5)))`. The value that is bound to new-d is a new dictionary. It contains all entries of `d` plus the new entry `("a", 5)`. In case the dictionary already contains an entry with the same key, the old entry is replaced with the new one.
+* To get a the associated value to a key in a dictionary `d`, we apply the key (which is string) on `d`: `(d "a")`. If the dictionary contains the key its values is returned, otherwise a `'()` is returned (i.e. represents `null`). You may assume `'()` will never be given as a value for inserted entry.
 * To get all entries as list of pairs, we apply `d` with `'()`: `(d '())`.
 
-You can use the functions `pair?` and `null?` in order to check if the argument is pair or empty list, accordingly. You can also assume the argument you will get could be only string, a pair of (string, any type) or `'()`.  
+You can use the built-in functions `pair?` and `null?` in order to check if the argument is pair or an empty list, accordingly. You can also assume that the argument you will get could be only string, a pair of (string, any type) or `'()`.  
 
 Examples:
 ```scheme
@@ -173,4 +173,16 @@ Examples:
 (d3 '()) ;; = (("a" . 66) ("b" . 15))
 (define d4 (make-dictionary)) ;; create an empty dictionary
 ((d4 (cons "a" 99)) "a") ;; = 99
+``` 
+
+### Function: `most-freq-word`
+* Input: `str` (string).
+* Output: The word that is most frequent in the string. The returned value is (word, number-of-occurrences). 
+
+The words (a sequence of characters, excluding white-spaces) in the input string are separated by ` ` (a single space). You can assume the words in the string will always be separated by a single space, and the string will have not have preceding or succeeding spaces. In other words, you can assume the following string as "W1 W2 W3 ... Wn", where Wi is a word. The string will not be empty, but may contain only a single word. You may also assume, no ties for the maximum occurrences. 
+
+Examples:
+```scheme
+(most-freq-word "cat") ;; ("cat" . 1)
+(most-freq-word "a dd a bb a bb cc bb bb aa") ;; ("bb" . 4)
 ``` 
