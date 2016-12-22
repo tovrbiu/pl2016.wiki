@@ -83,7 +83,7 @@ Examples:
 
 ### Function: `quicksort` (curried function)
 * Input: `comp` - a comparison function, that takes two argument `x` and `y` and returns negative number if `x<y`, zero if they are equal, and positive number otherwise.
-* Output: Returns a sort function that takes a list, and sorts its elements according to the provided `comp` function.
+* Output: Returns a sort function (using quick-sort algorithm) that takes a list, and sorts its elements according to the provided `comp` function.
 * Note: You can assume a valid `comp` function, and an appropriate list for your sort function.
 
 Examples:
@@ -105,7 +105,7 @@ In this question you will need to implement functions that represents some infin
 
 You will need to implement the functions `hd` and `tail` (which should be extremely trivial, if you are doing it right). Notice that `hd` and `tail` will have a single definition, that will be used throughout for all sequences.
 
-Also remember that you are not allowed to use imperative commands (thus you cannot rely on some mutable global state). You will have to think how accomplish this task in the "functional way" (your code for the sequences should be short: 1-2 lines per each). 
+Also remember that you are not allowed to use imperative commands (thus you cannot rely on some mutable global state). You will have to figure out how accomplish this task in the "functional way" (your code for the sequences should be short: 1-2 lines per each). 
 
 ### Function: `seq`
 * Input: `n` (integer number).
