@@ -169,7 +169,7 @@ A dictionary stores key-value entries. The key is of type string, and the value 
 The operations of dictionary:
 * Given a dictionary `d`, in order to add a new key-value entry to `d`, we apply a pair of type (string, any-type) as an argument to `d`: `(define new-d (d (cons "a" 5)))`. The value that is bound to `new-d` is a new dictionary. It contains all entries of `d` plus the new entry `("a", 5)`. In case the dictionary already has an entry with the same key, the old entry is replaced with the new one.
 * To get the associated value to a key in a dictionary `d`, we apply the key (which is string) on `d`, for example: `(d "a")`. If the dictionary contains the key, its values is returned, otherwise a `'()` is returned (i.e. `'()` represents `null`). You may assume `'()` will never be given as a value for an entry.
-* To get all entries of a dictionary `d` as list of pairs, we apply `d` with `'()`: `(d '())`.
+* To get all entries of a dictionary `d` as list of pairs, we apply `d` with `'()`: `(d '())`. The order of the entries in the returned list is not important.
 
 You can use the built-in functions `pair?` and `null?` in order to check if the argument for your function is a pair or an empty list, accordingly. You can also assume that the argument you will get could only be one of the following: string, a pair of (string, any type) or `'()`.  
 
