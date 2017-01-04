@@ -67,8 +67,7 @@ createMineSweeperGrid (5, [(0,1),(2,2),(2,3),(4,0)]);
 [Concealed Blank,Concealed (Digit 1),Concealed Mine,Concealed Mine,Concealed (Digit 1)],
 [Concealed (Digit 1),Concealed (Digit 2),Concealed (Digit 2),Concealed (Digit 2),Concealed (Digit 1)],
 [Concealed Mine,Concealed (Digit 1),Concealed Blank,Concealed Blank,Concealed Blank]
-] 
-: Square list list
+]: Square list list
 ```
 **Illustration ** (M denotes mine, B denotes blank):
 
@@ -99,6 +98,28 @@ Result (concealed grid):
 **Output**: true if the concealed squares in the grid are only mines, false otherwise.
 
 **Pre-conditions**: no preconditions, you can assume the grid is valid (e.g. the grid is indeed NxN, etc.).
+
+Examples:
+```sml
+determineStatusOf [
+	[Concealed Mine,Concealed (Digit 2),Revealed (Digit 1)],
+	[Revealed (Digit 1),Revealed (Digit 2),Concealed Mine],
+	[Revealed Blank,Concealed (Digit 1),Concealed (Digit 1)]
+	];
+val it = false : bool
+determineStatusOf [
+	[Concealed Mine,Revealed (Digit 2),Revealed (Digit 1)],
+	[Revealed (Digit 1),Revealed (Digit 2),Concealed Mine],
+	[Revealed Blank,Revealed (Digit 1),Revealed (Digit 1)]
+	];
+val it = true : bool
+determineStatusOf [
+	[Concealed Mine,Revealed (Digit 2),Revealed (Digit 1)],
+	[Revealed (Digit 1),Revealed (Digit 2),Revealed Mine],
+	[Revealed Blank,Revealed (Digit 1),Revealed (Digit 1)]
+	];
+val it = false : bool
+``
 
 ### revealSquare
 **Input**: mineSweeperState (i.e. a pair of grid and status); move - the position the player selected to reveal.
