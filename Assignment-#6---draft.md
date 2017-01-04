@@ -304,7 +304,7 @@ val it = App (Var "z",Var "z") : LambdaExpr
 * This [file](https://github.com/tovrbiu/pl2016/blob/master/Ex6.sml) contains all data types definitions and exception definition, as well empty implementations of the functions you will need to implement in this assignment. 
   * You are allowed to add any function of your own.
   * You are encouraged to use clausal functions, and to use pattern matching in your clausal functions (it will shorten your code significantly). As an example, see the code of `lambdaToString`.
-  * Don't forget to uncomment `(* use "test.sml"; *)`
+  * Before submitting: don't forget to uncomment the line `(* use "test.sml"; *)` (used for submission tests)
 * Your will get score for each function individually.
 
 ## Good luck!!
