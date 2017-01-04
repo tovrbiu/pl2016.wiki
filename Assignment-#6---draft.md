@@ -294,14 +294,14 @@ val it = App (Var "z",Var "z") : LambdaExpr
 ```
 
 ## Implementation Notes
-* Where appropriate, it is recommended to use `let..in..end` and `case of` for expressions.
+* Where appropriate, it is recommended to use `let..in..end` and `case of` for your expressions.
 * You are allowed to use only the following standard libraries:
   * [SML List Libraries](http://sml-family.org/Basis/list.html)
   * [SML String Libraries](http://sml-family.org/Basis/string.html)
   * [SML Char Libraries](http://sml-family.org/Basis/char.html)
-* This [file]() contains all data types definitions. As well empty implementations of the functions you will need to implement in this assignment. 
+* This [file]() contains all data types definitions and exception definition, as well empty implementations of the functions you will need to implement in this assignment. 
   * You are allowed to add any function of your own.
-  * You are encouraged to use clausal functions, and to use pattern matching in your clausal functions (it will shorten your code significantly). 
+  * You are encouraged to use clausal functions, and to use pattern matching in your clausal functions (it will shorten your code significantly). As an example, see the code of `lambdaToString`.
 * Your will get score for each function individually.
 
 ## Good luck!!
