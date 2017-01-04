@@ -174,5 +174,86 @@ val mss =
     [Revealed (Digit #),Revealed (Digit #),Revealed Blank],
     [Revealed Blank,Revealed Blank,Revealed Blank]],Success)
 ```
-## Q2: Simplify Lambda Expression
+## Q2: Evaluate Lambda Expression
+
+In this question we will evaluate lambda expressions. 
+The lambda expression will be given as string. For example `"(#x.x) y"` is the expression `"(λx.x) y"` (`#` symbol instead of`λ`). The goal in this question is to simplify lambda expression to its normal form. 
+We will assume in this question that:
+
+1. The given expressions have normal form.
+2. There would be **no need** to perform alpha conversion at any stage.
+
+Also, we will follow the standard conventions for omitting parentheses:
+
+* Outermost parentheses are dropped: M N instead of (M N)
+* Applications are assumed to be left associative: M N P may be written instead of ((M N) P)
+* The body of an abstraction extends as far right as possible: λx.M N means λx.(M N) and not (λx.M) N
+You will **not** have to support the abbreviate form: λx.λy.λz.N is abbreviated as λxyz.N 
+
+We will implement this goal, by breaking it down to sub-goals:
+* Break to tokens
+* Build the expression (parsing)
+* Simplify
+* Convert to string (will be given, no need to implement)
+* Evaluate (will be given, no need to implement)
+
+The tokens for lambda are: `(` (left parenthesis), `)` (right parenthesis), `.` (dot), `#` (lambda) and variable, where variable has the pattern `[a-zA-Z0-9]` (e.g. `a`, `a1`, `Ab1`, `1`, `1a`, etc.). You can use SML `Char.isAlphaNum` to check if a character is a letter or digit. 
+The corresponding data type for this is:
+```sml
+datatype LambdaToken = LP | RP | D | L | V of string;
+```
+The data type that represents lambda expression is:
+```sml
+datatype LambdaExpr = Var of string | Abs of string * LambdaExpr | App of LambdaExpr * LambdaExpr;
+```
+You will need to implement the following functions.
+
+### tokenizeLambdaString
+
+**Signature**: 
+
+```sml
+val tokenizeLambdaString = fn : string -> LambdaToken list
+```
+
+**Input**: A string containing the lambda expression
+
+**Output**: The list of tokens. As usual, spaces ` ` are (or can be) used to separate tokens. 
+
+**Pre-conditions**: Any other characters other than the tokens and spaces are illegal, including `\t` (tab) and `\n` (newline). 
+
+### parseLambda
+
+**Signature**: 
+
+```sml
+val parseLambda = fn : LambdaToken list -> LambdaExpr
+```
+
+**Input**: list of tokens
+
+**Output**: Lambda expression
+
+**Pre-conditions**: the tokens forms legal lambda expression.
+
+Examples:
+```sml
+- parseLambda [V "x",V "y",V "z"];
+val it = App (App (Var #,Var #),Var "z") : LambdaExpr
+- parseLambda [LP,L,V "x",D,V "x",V "x",RP,V "z"]; (* "(#x.x x) z" *)
+val it = [LP,L,V "x",D,V "x",V "x",RP,V "z"] : LambdaToken list
+```
+
+We provide the following functions:
+```sml
+fun lambdaToString (Var(v)) = v
+|	lambdaToString (Abs(v, e1)) = "(#" ^ v ^ "." ^ (lambdaToString e1) ^ ")"
+|	lambdaToString (App(e1, e2)) = "(" ^ (lambdaToString e1) ^ " " ^(lambdaToString e2);
+
+fun evalLambda str = lambdaToString (simplify (parseLambda (tokenizeLambdaString str)));
+```
+
+
+is to break
+
 
