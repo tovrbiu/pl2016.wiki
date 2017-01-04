@@ -6,7 +6,7 @@ Due January 24, 2017 at 11pm
 <li>Assignment weight: 28%
 <li>The assignment should run on the department computer: u2
 <li>Submission via <a href="https://submit.cs.biu.ac.il" target="_blank">submit system</a>.
-<li>You must supply the following file: Ex6.sml (the base file for submission will be provided, see notes at the end).
+<li>You must supply the following file: Ex6.sml (a base file for your own convenience is given, see implementation notes at the end of the assignment).
 <li>See the published input/output examples. Your grade should be 100 on those. Later, when coming to
 grade you, we will use a different, larger and much more vicious test files.
 <li>You may consult others (friends, internet, etc...) but copying or communal work is forbidden. Please
@@ -61,8 +61,8 @@ type MineSweeperState = (Square list list * GameStatus);
 ```
 
 Notes:
-- Position (i,j): i is the row index and j is the column index.
-- The left-top square is at position `(0,0)`, and the bottom-right is at position `(n-1, n-1)`.
+- For a position (i,j) on the grid: i is the row index and j is the column index.
+- For `nxn` grid, the left-top square is at position `(0,0)`, and the bottom-right is at position `(n-1, n-1)`.
 
 You will need to implement the following functions.
 ### createMineSweeperGrid
@@ -72,11 +72,11 @@ You will need to implement the following functions.
 ```sml
 val createMineSweeperGrid = fn : int * (int * int) list -> Square list list
 ```
-**Input**: n - the dimension of the grid; mines - a list of positions for the mines.
+**Input**: n - the dimension of the grid; mines - a list of positions to deploy the mines.
 
-**Output**: Initialized grid with concealed squares (i.e. of type either mine, digit or blank).
+**Output**: Initialized grid of concealed squares (i.e. of type either mine, digit or blank).
 
-**Pre-conditions**: n > 0 and the positions for the mines are valid (in the bounds of the grid, and no duplication for the same position). 
+**Pre-conditions**: n > 0, and the positions to deploy the mines are valid (i.e. all positions are in the bounds of the grid, and no duplication for the same position). 
 
 Example:
 Input:
@@ -90,9 +90,9 @@ Input:
 [Concealed Mine,Concealed (Digit 1),Concealed Blank,Concealed Blank,Concealed Blank]
 ]: Square list list
 ```
-**Illustration ** (M denotes mine, B denotes blank):
+**Illustration** (M denotes mine, B denotes blank):
 
-Positions form mines:
+Mines deployment:
 
 | |0|1|2|3|4|
 | --- | --- | --- | --- | --- | --- |
@@ -102,7 +102,7 @@ Positions form mines:
 |**3**| | | | | |
 |**4**| M | | | | |
 
-Result (concealed grid):
+Result (initialized grid. Squares are concealed):
 
 | |0|1|2|3|4|
 | --- | --- | --- | --- | --- | --- |
@@ -184,8 +184,8 @@ val mss =
 ```
 ## Q2: Evaluate Lambda Expression
 
-In this question we will evaluate lambda expressions. 
-The lambda expression will be given as string. For example `"(#x.x) y"` is the expression `"(λx.x) y"` (`#` symbol instead of`λ`). The goal in this question is to simplify lambda expression to its normal form. 
+In this question we will write a function that evaluates lambda expressions. 
+Lambda expressions will be given as strings. For example `"(#x.x) y"` is the expression `"(λx.x) y"` (`#` symbol instead of`λ`). The goal in this question is to simplify lambda expression to its normal form. 
 We will assume in this question that:
 
 1. The given expressions have normal form.
@@ -196,16 +196,17 @@ Also, we will follow the standard conventions for omitting parentheses:
 * Outermost parentheses are dropped: M N instead of (M N)
 * Applications are assumed to be left associative: M N P may be written instead of ((M N) P)
 * The body of an abstraction extends as far right as possible: λx.M N means λx.(M N) and not (λx.M) N
-You will **not** have to support the abbreviate form: λx.λy.λz.N is abbreviated as λxyz.N 
+
+Notice, that you will **not** have to support the abbreviate form: λx.λy.λz.N is abbreviated as λxyz.N 
 
 We will implement this goal, by breaking it down to sub-goals:
-* Break to tokens
+* Separate the input string to tokens
 * Build the expression (parsing)
 * Simplify
-* Convert to string (will be given, no need to implement)
-* Evaluate (will be given, no need to implement)
+* Convert to string (implementation is given, no need to implement)
+* Evaluate (implementation is given, no need to implement)
 
-The tokens for lambda are: `(` (left parenthesis), `)` (right parenthesis), `.` (dot), `#` (lambda) and variable, where variable has the pattern `[a-zA-Z0-9]` (e.g. `a`, `a1`, `Ab1`, `1`, `1a`, etc.). You can use SML `Char.isAlphaNum` to check if a character is a letter or digit. 
+The tokens for lambda are: **`(`** (left parenthesis), **`)`** (right parenthesis), **`.`** (dot), **`#`** (lambda symbol) and **variables**, where variables have the pattern `[a-zA-Z0-9]` (e.g. `a`, `a1`, `Ab1`, `1`, `1a`, etc.). You can use SML `Char.isAlphaNum` to check if a character is a letter or digit. 
 The corresponding data type for this is:
 ```sml
 datatype LambdaToken = LP | RP | D | L | V of string;
@@ -239,6 +240,14 @@ val tokenizeLambdaString = fn : string -> LambdaToken list
 **Output**: The list of tokens. As usual, spaces ` ` are (or can be) used to separate tokens. 
 
 **Pre-conditions**: Any other characters other than the tokens and spaces are illegal, including `\t` (tab) and `\n` (newline). 
+
+Examples:
+```sml
+- tokenizeLambdaString "x y z";
+val it = [V "x",V "y",V "z"] : LambdaToken list
+- tokenizeLambdaString "(#x.x x) z"
+val it = [LP,L,V "x",D,V "x",V "x",RP,V "z"] : LambdaToken list
+```
 
 ### parseLambda
 
@@ -290,7 +299,9 @@ val it = App (Var "z",Var "z") : LambdaExpr
   * [SML List Libraries](http://sml-family.org/Basis/list.html)
   * [SML String Libraries](http://sml-family.org/Basis/string.html)
   * [SML Char Libraries](http://sml-family.org/Basis/char.html)
-* This [file]() contains all data types definitions and empty implementation of the functions you will need  to implement in this assignment. You are allowed to add any function of your own.
-* Your will get score for each function, independently to the other functions you've implemented.
+* This [file]() contains all data types definitions. As well empty implementations of the functions you will need to implement in this assignment. 
+  * You are allowed to add any function of your own.
+  * You are encouraged to use clausal functions, and to use pattern matching in your clausal functions (it will shorten your code significantly). 
+* Your will get score for each function individually.
 
 ## Good luck!!
