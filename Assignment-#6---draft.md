@@ -1,19 +1,25 @@
+Due January 24, 2017 at 11pm
+
+<blockquote>
+<h3>Submission Notes</h3>
+<li>Assignment name: Ex6
+<li>Assignment weight: 28%
+<li>The assignment should run on the department computer: u2
+<li>Submission via <a href="https://submit.cs.biu.ac.il" target="_blank">submit system</a>.
+<li>You must supply the following file: Ex6.sml (the base file for submission will be provided, see notes at the end).
+<li>See the published input/output examples. Your grade should be 100 on those. Later, when coming to
+grade you, we will use a different, larger and much more vicious test files.
+<li>You may consult others (friends, internet, etc...) but copying or communal work is forbidden. Please
+do not plagiaries. We make all effort to catch such cases.
+<li>At the head of your file, add a remark with your: name, ID, group, user-name
+</blockquote>
+
 ## Introduction
 
 In this assignment you will practice in ML, specifically you will use:
 1. Writing recursive functions in ML
 2. Using ML Pattern Matching capabilities
 3. Using Clausal functions
-
-Notes:
-* It is recommended to use `let..in..end` and `case of` for expressions, where appropriate.
-* You are allowed to use only the following standard libraries:
-  * [SML List Libraries](http://sml-family.org/Basis/list.html)
-  * [SML String Libraries](http://sml-family.org/Basis/string.html)
-  * [SML Char Libraries](http://sml-family.org/Basis/char.html)
-* This [file](http://sml-family.org/Basis/char.html) contains all data types definitions and empty implementation of the functions you have to implement. You are allowed to add any function of your own.
-* Your will get score for each function, independently to the other functions you've implemented.
-
 
 ## Q1: Mine Sweeper
 
@@ -206,6 +212,16 @@ The data type that represents lambda expression is:
 ```sml
 datatype LambdaExpr = Var of string | Abs of string * LambdaExpr | App of LambdaExpr * LambdaExpr;
 ```
+
+We provide the following functions (you will find them useful for testing your code):
+```sml
+fun lambdaToString (Var(v)) = v
+|	lambdaToString (Abs(v, e1)) = "(#" ^ v ^ "." ^ (lambdaToString e1) ^ ")"
+|	lambdaToString (App(e1, e2)) = "(" ^ (lambdaToString e1) ^ " " ^(lambdaToString e2) ^ ")";
+
+fun evalLambda str = lambdaToString (simplify (parseLambda (tokenizeLambdaString str)));
+```
+
 You will need to implement the following functions.
 
 ### tokenizeLambdaString
@@ -244,16 +260,35 @@ val it = App (App (Var #,Var #),Var "z") : LambdaExpr
 val it = [LP,L,V "x",D,V "x",V "x",RP,V "z"] : LambdaToken list
 ```
 
-We provide the following functions:
-```sml
-fun lambdaToString (Var(v)) = v
-|	lambdaToString (Abs(v, e1)) = "(#" ^ v ^ "." ^ (lambdaToString e1) ^ ")"
-|	lambdaToString (App(e1, e2)) = "(" ^ (lambdaToString e1) ^ " " ^(lambdaToString e2);
+### simplify
 
-fun evalLambda str = lambdaToString (simplify (parseLambda (tokenizeLambdaString str)));
+**Signature**: 
+
+```sml
+val simplify = fn : LambdaExpr -> LambdaExpr
 ```
 
+**Input**: Lambda expression
 
-is to break
+**Output**: Simplified Lambda expression (i.e. in normal form)
 
+**Pre-conditions**: there are no preconditions
 
+Examples:
+```sml
+- simplify (App((Abs("x", Var("y"))), Var("z"))); (* (#x. y) z *)
+val it = Var "y" : LambdaExpr
+- simplify (App((Abs("x", Var("y"))), Var("z"))); (* (#x.y) z *)
+val it = App (Var "z",Var "z") : LambdaExpr
+```
+
+## Implementation Notes
+* Where appropriate, it is recommended to use `let..in..end` and `case of` for expressions.
+* You are allowed to use only the following standard libraries:
+  * [SML List Libraries](http://sml-family.org/Basis/list.html)
+  * [SML String Libraries](http://sml-family.org/Basis/string.html)
+  * [SML Char Libraries](http://sml-family.org/Basis/char.html)
+* This [file]() contains all data types definitions and empty implementation of the functions you will need  to implement in this assignment. You are allowed to add any function of your own.
+* Your will get score for each function, independently to the other functions you've implemented.
+
+## Good luck!!
