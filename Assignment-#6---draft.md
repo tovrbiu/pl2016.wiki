@@ -6,7 +6,9 @@ Due January 24, 2017 at 11pm
 <li>Assignment weight: 28%
 <li>The assignment should run on the department computer: u2
 <li>Submission via <a href="https://submit.cs.biu.ac.il" target="_blank">submit system</a>.
-<li>You must supply the following file: Ex6.sml (a base file for your own convenience is given, see implementation notes at the end of the assignment).
+<li>You must supply the following file: Ex6.sml (a base file with all required definitions, for your own convenience, is given; see implementation notes at the end of the assignment).
+<li>At the <b>end</b> of your Ex6.sml file, you must add the following line:<br>
+<b>use "test.sml";</b>
 <li>See the published input/output examples. Your grade should be 100 on those. Later, when coming to
 grade you, we will use a different, larger and much more vicious test files.
 <li>You may consult others (friends, internet, etc...) but copying or communal work is forbidden. Please
@@ -299,9 +301,10 @@ val it = App (Var "z",Var "z") : LambdaExpr
   * [SML List Libraries](http://sml-family.org/Basis/list.html)
   * [SML String Libraries](http://sml-family.org/Basis/string.html)
   * [SML Char Libraries](http://sml-family.org/Basis/char.html)
-* This [file]() contains all data types definitions and exception definition, as well empty implementations of the functions you will need to implement in this assignment. 
+* This [file](https://github.com/tovrbiu/pl2016/blob/master/Ex6.sml) contains all data types definitions and exception definition, as well empty implementations of the functions you will need to implement in this assignment. 
   * You are allowed to add any function of your own.
   * You are encouraged to use clausal functions, and to use pattern matching in your clausal functions (it will shorten your code significantly). As an example, see the code of `lambdaToString`.
+  * Don't forget to uncomment `(* use "test.sml"; *)`
 * Your will get score for each function individually.
 
 ## Good luck!!
