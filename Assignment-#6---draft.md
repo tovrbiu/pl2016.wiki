@@ -16,25 +16,34 @@ do not plagiaries. We make all effort to catch such cases.
 
 ## Introduction
 
-In this assignment you will practice in ML, specifically you will use:
-1. Writing recursive functions in ML
-2. Using ML Pattern Matching capabilities
-3. Using Clausal functions
+In this assignment you will practice in ML. Specifically you will practice in:
+
+1. Writing recursive functions in SML.
+2. Using SML Pattern Matching capabilities.
+3. Using SML Clausal functions.
+
+In case of an illegal input, that is, the preconditions for a function are not met, for any of the functions you have to implement, you should raise an IllegalArgumentException exception. You will use the following exception for that:
+```sml
+exception IllegalArgumentException;
+```
+In case of an invalid input your function will return `raise IllegalArgumentException` (similar to the throw declaration in Java) instead of returning a value.
 
 ## Q1: Mine Sweeper
 
 In this question you will need to write simulator for the famous game "Mine Sweeper". 
 
+![Mine Sweeper Game](https://github.com/tovrbiu/pl2016/blob/master/minesweeper.jpg)
+
 In our Mine Sweeper there is an NXN grid, where the content of each square in the grid is either:
 * Mine
 * Digit: indicates the number of mines in its (at most) eight adjacent squares
-* Blank: indicate there are no mines in its (at most) eight adjacent squares
+* Blank: indicates there are no mines in its (at most) eight adjacent squares
 
 A square is either **revealed** (visible to the player) or **concealed** (not visible to the player).
-Each grid is initialized with some mines on some squares, and consequently all other squares are determined to be either blank or digit (with the number of adjacent mines). When the game starts, all squares' content are concealed, and in each turn the player to reveal one of the concealed squares. There are three consequent to the revealed square:
+Each grid is initialized with some mines deployed on the grid, and consequently all other squares in the grid are determined to be either blank or digit (with the number of adjacent mines). When the game starts, all squares are concealed, and in each turn the player selects to reveal one of the concealed squares. There are three consequent to the revealed square:
 
 1. A Mine was revealed => the player lost the game
-2. All the concealed squares are mines => the player won the game
+2. All the remained concealed squares are mines => the player won the game
 3. A blank square was revealed => all adjacent squares will be recursively revealed
 
 The data types for square content and square is:
@@ -42,27 +51,20 @@ The data types for square content and square is:
 datatype SquareContent = Mine | Digit of int | Blank;
 datatype Square = Revealed of SquareContent | Concealed of SquareContent;
 ```
-The game state can be either on-going, player won or player lost. The data type accordingly is:
+The game status at any stage can either be on-going, success (player won) or failure (player lost). The data type accordingly is:
 ```sml
 datatype GameStatus = OnGoing | Success | Failure; 
 ```
-The state of the game is the grid (which is two dimensional array of squares, represented as list of lists) and its status, thus its data type is:
+The state of the game is a pair comprise of the grid (which is two dimensional array of squares, represented as list of lists) and its status. Thus, its data type is:
 ```sml
 type MineSweeperState = (Square list list * GameStatus);
 ```
-In case of an illegal input, you will use the following exception:
-```sml
-exception IllegalArgumentException;
-```
-In case of an invalid input you will return `raise IllegalArgumentException` (similar to the throw declaration in Java) instead of returning a value.
-
-You will need to implement the following functions.
 
 Notes:
-- If the preconditions for a function are not met (here and henceforth), you should raise an IllegalArgumentException exception.
 - Position (i,j): i is the row index and j is the column index.
 - The left-top square is at position `(0,0)`, and the bottom-right is at position `(n-1, n-1)`.
 
+You will need to implement the following functions.
 ### createMineSweeperGrid
 
 **Signature**: 
