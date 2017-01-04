@@ -5,7 +5,15 @@ In this assignment you will practice in ML, specifically you will use:
 2. Using ML Pattern Matching capabilities
 3. Using Clausal functions
 
-It is recommended to use let..in..end and case of, where appropriate.
+Notes:
+* It is recommended to use `let..in..end` and `case of` for expressions, where appropriate.
+* You are allowed to use only the following standard libraries:
+  * [SML List Libraries](http://sml-family.org/Basis/list.html)
+  * [SML String Libraries](http://sml-family.org/Basis/string.html)
+  * [SML Char Libraries](http://sml-family.org/Basis/char.html)
+* This [file](http://sml-family.org/Basis/char.html) contains all data types definitions and empty implementation of the functions you have to implement. You are allowed to add any function of your own.
+* Your will get score for each function, independently to the other functions you've implemented.
+
 
 ## Q1: Mine Sweeper
 
@@ -51,16 +59,21 @@ Notes:
 
 ### createMineSweeperGrid
 
+**Signature**: 
+
+```sml
+val createMineSweeperGrid = fn : int * (int * int) list -> Square list list
+```
 **Input**: n - the dimension of the grid; mines - a list of positions for the mines.
 
-**Output**: Initialized grid with concealed squares of either mine, digit or blank.
+**Output**: Initialized grid with concealed squares (i.e. of type either mine, digit or blank).
 
 **Pre-conditions**: n > 0 and the positions for the mines are valid (in the bounds of the grid, and no duplication for the same position). 
 
 Example:
 Input:
 ```sml
-createMineSweeperGrid (5, [(0,1),(2,2),(2,3),(4,0)]);
+- createMineSweeperGrid (5, [(0,1),(2,2),(2,3),(4,0)]);
 [
 [Concealed (Digit 1),Concealed Mine,Concealed (Digit 1),Concealed Blank,Concealed Blank],
 [Concealed (Digit 1),Concealed (Digit 2),Concealed (Digit 3), Concealed (Digit 2),Concealed (Digit 1)],
@@ -93,6 +106,11 @@ Result (concealed grid):
 
 ### determineStatusOf
 
+**Signature**: 
+
+```sml
+val determineStatusOf = fn : Square list list -> bool
+```
 **Input**: grid - the grid.
 
 **Output**: true if the concealed squares in the grid are only mines, false otherwise.
@@ -101,7 +119,7 @@ Result (concealed grid):
 
 Examples:
 ```sml
-determineStatusOf [
+- determineStatusOf [
 	[Concealed Mine,Concealed (Digit 2),Revealed (Digit 1)],
 	[Revealed (Digit 1),Revealed (Digit 2),Concealed Mine],
 	[Revealed Blank,Concealed (Digit 1),Concealed (Digit 1)]
@@ -119,14 +137,42 @@ determineStatusOf [
 	[Revealed Blank,Revealed (Digit 1),Revealed (Digit 1)]
 	];
 val it = false : bool
-``
+```
 
 ### revealSquare
+
+**Signature**: 
+
+```sml
+val revealSquares = fn : MineSweeperState * (int * int) list -> Square list list * GameStatus
+```
 **Input**: mineSweeperState (i.e. a pair of grid and status); move - the position the player selected to reveal.
 
 **Output**: New game state: the selected square gets revealed (where the appropriate consequent is executed as explained above), and the game's status is updated accordingly. 
 
 **Pre-conditions**: You can assume the grid is valid (e.g. the board is indeed NxN, etc.). The position needs to be valid (i.e. in grid's bounds and the selected square have not been revealed yet).
 
-
+Examples:
+```sml
+- val mss = ([
+	[Concealed Mine,Concealed (Digit 1),Concealed Blank],
+	[Concealed (Digit 1),Concealed (Digit 1),Concealed Blank],
+	[Concealed Blank,Concealed Blank,Concealed Blank]
+   ], OnGoing);
+val mss =
+  ([[Concealed Mine,Concealed (Digit #),Concealed Blank],
+    [Concealed (Digit #),Concealed (Digit #),Concealed Blank],
+    [Concealed Blank,Concealed Blank,Concealed Blank]],OnGoing)
+  : Square list list * GameStatus
+- val mss = revealSquare (mss, (0, 1));
+val mss =  ([[Concealed Mine,Revealed (Digit #),Concealed Blank],
+    [Concealed (Digit #),Concealed (Digit #),Concealed Blank],
+    [Concealed Blank,Concealed Blank,Concealed Blank]],OnGoing)
+- val mss = revealSquare (mss, (2, 2));
+val mss =
+  ([[Concealed Mine,Revealed (Digit #),Revealed Blank],
+    [Revealed (Digit #),Revealed (Digit #),Revealed Blank],
+    [Revealed Blank,Revealed Blank,Revealed Blank]],Success)
+```
+## Q2: Simplify Lambda Expression
 
