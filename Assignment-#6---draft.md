@@ -6,7 +6,7 @@ Due January 24, 2017 at 11pm
 <li>Assignment weight: 28%
 <li>The assignment should run on the department computer: u2
 <li>Submission via <a href="https://submit.cs.biu.ac.il" target="_blank">submit system</a>.
-<li>You must supply the following file: Ex6.sml (a base file with all required definitions, for your own convenience, is given; see implementation notes at the end of the assignment).
+<li>You must supply the following file: Ex6.sml (for your own convenience, a base file with all required definitions is given; see implementation notes at the end of the assignment).
 <li>At the <b>end</b> of your Ex6.sml file, you must add the following line:<br>
 <b>use "test.sml";</b>
 <li>See the published input/output examples. Your grade should be 100 on those. Later, when coming to
@@ -42,22 +42,22 @@ In our Mine Sweeper there is an NXN grid, where the content of each square in th
 * Blank: indicates there are no mines in its (at most) eight adjacent squares
 
 A square is either **revealed** (visible to the player) or **concealed** (not visible to the player).
-Each grid is initialized with some mines deployed on the grid, and consequently all other squares in the grid are determined to be either blank or digit (with the number of adjacent mines). When the game starts, all squares are concealed, and in each turn the player selects to reveal one of the concealed squares. There are three consequent to the revealed square:
+Each grid is initialized with some mines that are deployed on the grid, and consequently all other squares in the grid are determined to be either blank or digit (with the number of adjacent mines). When a game starts, all squares are concealed, and in each turn the player choose to reveal one of the concealed squares. There are three consequent to the revealed square:
 
-1. A Mine was revealed => the player lost the game
-2. All the remained concealed squares are mines => the player won the game
+1. A mine was revealed => the player lost the game
+2. All the remained concealed squares are mines (also all mines are concealed) => the player won the game
 3. A blank square was revealed => all adjacent squares will be recursively revealed
 
-The data types for square content and square is:
+The data types for square-content and square is:
 ```sml
 datatype SquareContent = Mine | Digit of int | Blank;
 datatype Square = Revealed of SquareContent | Concealed of SquareContent;
 ```
-The game status at any stage can either be on-going, success (player won) or failure (player lost). The data type accordingly is:
+The game status at any stage can either be on-going, success (player won) or failure (player lost). Accordingly, the data type is:
 ```sml
 datatype GameStatus = OnGoing | Success | Failure; 
 ```
-The state of the game is a pair comprise of the grid (which is two dimensional array of squares, represented as list of lists) and its status. Thus, its data type is:
+The state of the game is a pair, comprise of the grid (which is two dimensional array of squares, represented as list of lists) and the status of the game. Thus, the data type for mine sweeper is:
 ```sml
 type MineSweeperState = (Square list list * GameStatus);
 ```
@@ -78,7 +78,7 @@ val createMineSweeperGrid = fn : int * (int * int) list -> Square list list
 
 **Output**: Initialized grid of concealed squares (i.e. of type either mine, digit or blank).
 
-**Pre-conditions**: n > 0, and the positions to deploy the mines are valid (i.e. all positions are in the bounds of the grid, and no duplication for the same position). 
+**Pre-conditions**: n > 0, and the positions to deploy the mines are valid (i.e. all positions are within the bounds of the grid, and there is no duplication for the same position). 
 
 Example:
 Input:
@@ -111,7 +111,7 @@ Result (initialized grid. Squares are concealed):
 |**0**| 1 | M | 1 | B | B |
 |**1**| 1 | 2 | 3 | 2 | 1 |
 |**2**| B | 1 | M | M | 1 |
-|**3**| 1 | 2 | 2 | 2 | 2 |
+|**3**| 1 | 2 | 2 | 2 | 1 |
 |**4**| M | 1 | B | B | B |
 
 ### determineStatusOf
@@ -123,7 +123,7 @@ val determineStatusOf = fn : Square list list -> bool
 ```
 **Input**: grid - the grid.
 
-**Output**: true if the concealed squares in the grid are only mines, false otherwise.
+**Output**: true, if and only if the concealed squares in the grid are mines, false otherwise.
 
 **Pre-conditions**: no preconditions, you can assume the grid is valid (e.g. the grid is indeed NxN, etc.).
 
@@ -156,11 +156,11 @@ val it = false : bool
 ```sml
 val revealSquares = fn : MineSweeperState * (int * int) list -> Square list list * GameStatus
 ```
-**Input**: mineSweeperState (i.e. a pair of grid and status); move - the position the player selected to reveal.
+**Input**: mineSweeperState (i.e. a pair of grid and status); move - the position the player choose to reveal.
 
-**Output**: New game state: the selected square gets revealed (where the appropriate consequent is executed as explained above), and the game's status is updated accordingly. 
+**Output**: New game state: the selected square gets revealed (and the appropriate consequent is executed as explained above), and the game's status is updated accordingly. 
 
-**Pre-conditions**: You can assume the grid is valid (e.g. the board is indeed NxN, etc.). The position needs to be valid (i.e. in grid's bounds and the selected square have not been revealed yet).
+**Pre-conditions**: You can assume the grid is valid (e.g. the board is indeed NxN, etc.). The position needs to be valid (i.e. within grid's bounds and the selected square have not been revealed yet).
 
 Examples:
 ```sml
