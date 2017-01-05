@@ -28,7 +28,7 @@ In case of an illegal input, that is, the preconditions for a function are not m
 ```sml
 exception IllegalArgumentException;
 ```
-In case of an invalid input your function will return `raise IllegalArgumentException` (similar to the throw declaration in Java) instead of returning a value.
+In case of an invalid input, instead of returning a value, your function will return `raise IllegalArgumentException` (similar to the throw declaration in Java).
 
 ## Q1: Mine Sweeper
 
@@ -296,15 +296,18 @@ val it = App (Var "z",Var "z") : LambdaExpr
 ```
 
 ## Implementation Notes
+
+* Your will be scored for each function individually.
 * Where appropriate, it is recommended to use `let..in..end` and `case of` for your expressions.
 * You are allowed to use only the following standard libraries:
   * [SML List Libraries](http://sml-family.org/Basis/list.html)
   * [SML String Libraries](http://sml-family.org/Basis/string.html)
   * [SML Char Libraries](http://sml-family.org/Basis/char.html)
-* This [file](https://github.com/tovrbiu/pl2016/blob/master/Ex6.sml) contains all data types definitions and exception definition, as well empty implementations of the functions you will need to implement in this assignment. 
-  * You are allowed to add any function of your own.
-  * You are encouraged to use clausal functions, and to use pattern matching in your clausal functions (it will shorten your code significantly). As an example, see the code of `lambdaToString`.
+* One of the caveats when writing code in SML is its errors reporting, in case you have syntax error. You can use [this](http://www.smlnj.org/doc/errors.html) to get better insights about the meaning of the reported errors.
+* This file [Ex6.sml](https://github.com/tovrbiu/pl2016/blob/master/Ex6.sml) contains all data types definitions and the exception definition, as well empty implementations of the functions you will need to implement in this assignment. 
+  * You are allowed to add functions of your own.
+  * In the base file, the types of the functions are explicitly given (it must be, since the implementation is missing), when you implement these functions, you can remove the explicit types and let to ML to do the type inference. You are encouraged to use clausal functions, and to use pattern matching in your clausal functions (it will shorten your code significantly). As an example, see the code of `lambdaToString`.
   * Before submitting: don't forget to uncomment the line `(* use "test.sml"; *)` (used for submission tests)
-* Your will get score for each function individually.
+
 
 ## Good luck!!
