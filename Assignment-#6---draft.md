@@ -156,7 +156,7 @@ val it = false : bool
 ```sml
 val revealSquares = fn : MineSweeperState * (int * int) list -> Square list list * GameStatus
 ```
-**Input**: mineSweeperState (i.e. a pair of grid and status); move - the position the player choose to reveal.
+**Input**: mineSweeperState (i.e. a pair of grid and status); move - the position the player chose to reveal.
 
 **Output**: New game state: the selected square gets revealed (and the appropriate consequent is executed as explained above), and the game's status is updated accordingly. 
 
@@ -186,8 +186,8 @@ val mss =
 ```
 ## Q2: Evaluate Lambda Expression
 
-In this question we will write a function that evaluates lambda expressions. 
-Lambda expressions will be given as strings. For example `"(#x.x) y"` is the expression `"(λx.x) y"` (`#` symbol instead of`λ`). The goal in this question is to simplify lambda expression to its normal form. 
+In this question you will write a function that evaluates lambda expressions. 
+Lambda expressions will be given as strings. For example `"(#x.x) y"` is the expression `"(λx.x) y"` (the `#` symbol is used instead of`λ`). The goal in this question is to simplify lambda expression to its normal form. 
 We will assume in this question that:
 
 1. The given expressions have normal form.
@@ -202,13 +202,13 @@ Also, we will follow the standard conventions for omitting parentheses:
 Notice, that you will **not** have to support the abbreviate form: λx.λy.λz.N is abbreviated as λxyz.N 
 
 We will implement this goal, by breaking it down to sub-goals:
-* Separate the input string to tokens
+* Separate the input string into tokens
 * Build the expression (parsing)
 * Simplify
 * Convert to string (implementation is given, no need to implement)
 * Evaluate (implementation is given, no need to implement)
 
-The tokens for lambda are: **`(`** (left parenthesis), **`)`** (right parenthesis), **`.`** (dot), **`#`** (lambda symbol) and **variables**, where variables have the pattern `[a-zA-Z0-9]` (e.g. `a`, `a1`, `Ab1`, `1`, `1a`, etc.). You can use SML `Char.isAlphaNum` to check if a character is a letter or digit. 
+The tokens for lambda are: **`(`** (left parenthesis), **`)`** (right parenthesis), **`.`** (dot), **`#`** (lambda symbol) and **variables**, where variables have the pattern `[a-zA-Z0-9]+` (e.g. `a`, `a1`, `Ab1`, `1`, `1a`, etc.). You can use SML `Char.isAlphaNum` to check if a character is a letter or digit. 
 The corresponding data type for this is:
 ```sml
 datatype LambdaToken = LP | RP | D | L | V of string;
@@ -239,9 +239,9 @@ val tokenizeLambdaString = fn : string -> LambdaToken list
 
 **Input**: A string containing the lambda expression
 
-**Output**: The list of tokens. As usual, spaces ` ` are (or can be) used to separate tokens. 
+**Output**: The list of tokens. As usual, spaces ` ` are discarded, and they are used only for separating tokens (and for readability). 
 
-**Pre-conditions**: Any other characters other than the tokens and spaces are illegal, including `\t` (tab) and `\n` (newline). 
+**Pre-conditions**: Any other characters sequence other than the tokens and spaces are illegal, including `\t` (tab) and `\n` (newline). 
 
 Examples:
 ```sml
@@ -269,8 +269,8 @@ Examples:
 ```sml
 - parseLambda [V "x",V "y",V "z"];
 val it = App (App (Var #,Var #),Var "z") : LambdaExpr
-- parseLambda [LP,L,V "x",D,V "x",V "x",RP,V "z"]; (* "(#x.x x) z" *)
-val it = [LP,L,V "x",D,V "x",V "x",RP,V "z"] : LambdaToken list
+- parseLambda [LP,L,V "x",D,V "x",V "x",RP,V "z"]; (* "(#x.x x) z" => App(Abs("x", App(Var("x"), Var("x"))), Var("z")) *)
+val it = App (Abs ("x",App #),Var "z") : LambdaExpr 
 ```
 
 ### simplify
@@ -291,19 +291,19 @@ Examples:
 ```sml
 - simplify (App((Abs("x", Var("y"))), Var("z"))); (* (#x. y) z *)
 val it = Var "y" : LambdaExpr
-- simplify (App((Abs("x", Var("y"))), Var("z"))); (* (#x.y) z *)
+- simplify (App(Abs("x", App(Var("x"), Var("x"))), Var("z"))); (* "(#x.x x) z" *)
 val it = App (Var "z",Var "z") : LambdaExpr
 ```
 
 ## Implementation Notes
 
-* Your will be scored for each function individually.
+* Each function will be scored individually.
 * Where appropriate, it is recommended to use `let..in..end` and `case of` for your expressions.
 * You are allowed to use only the following standard libraries:
   * [SML List Libraries](http://sml-family.org/Basis/list.html)
   * [SML String Libraries](http://sml-family.org/Basis/string.html)
   * [SML Char Libraries](http://sml-family.org/Basis/char.html)
-* One of the caveats when writing code in SML is its errors reporting, in case you have syntax error. You can use [this](http://www.smlnj.org/doc/errors.html) to get better insights about the meaning of the reported errors.
+* One of the caveats when writing code in SML is its errors reporting (i.e. in case you have syntax errors). [This page](http://www.smlnj.org/doc/errors.html) provides some information regarding errors and warnings in SML.
 * This file [Ex6.sml](https://github.com/tovrbiu/pl2016/blob/master/Ex6.sml) contains all data types definitions and the exception definition, as well empty implementations of the functions you will need to implement in this assignment. 
   * You are allowed to add functions of your own.
   * In the base file, the types of the functions are explicitly given (it must be, since the implementation is missing), when you implement these functions, you can remove the explicit types and let to ML to do the type inference. You are encouraged to use clausal functions, and to use pattern matching in your clausal functions (it will shorten your code significantly). As an example, see the code of `lambdaToString`.
