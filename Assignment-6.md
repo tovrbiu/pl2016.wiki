@@ -275,6 +275,19 @@ val it = App (App (Var #,Var #),Var "z") : LambdaExpr
 - parseLambda [LP,L,V "x",D,V "x",V "x",RP,V "z"]; (* "(#x.x x) z" => App(Abs("x", App(Var("x"), Var("x"))), Var("z")) *)
 val it = App (Abs ("x",App #),Var "z") : LambdaExpr 
 ```
+> **Suggestion for the parsing algorithm:** 
+
+>You can use shift-reduce technique to form a lambda expression from a list of tokens, as follows:
+
+>The idea is to write a helper function (the form of clausal function is recommended for that function) that takes a tokens list and a stack (initially empty). Each recursive call it either reduces the stack, by examing the elements at the top of the stack (pattern matching would be very useful for that), or it makes a shift (i.e. moves the next token from the tokens list to the top of the stack). For the reductions, you will need to formulate the rules when to perform reduction to the top of the stack.
+
+>Notes:
+
+>1. The stack will contain terminals (`LambdaToken`) and non-terminals (`LambdaExpr`). For that, you will need to create a new data type, which comprise the union of `LambdaToken` and `LambdaExpr` (note that this new data type can be defined locally inside a `let..in..end` expression of your function).
+2. Once you formulate the rules for reduction, most likely you would to add to the end of the tokens list, an additional special token (e.g. `EOF`) that indicates the end of the input. Accordingly, you can change the data type as follows (I'm Okay with that).
+```sml
+datatype LambdaToken = LP | RP | D | L | V of string | EOF;
+```
 
 ### simplify
 
