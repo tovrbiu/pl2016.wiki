@@ -30,6 +30,9 @@ exception IllegalArgumentException;
 ```
 In case of an invalid input, instead of returning a value, your function will return `raise IllegalArgumentException` (similar to the throw declaration in Java).
 
+###Important note: 
+You are <u>**not allowed**</u> to use ML imperative commands (i.e. variable assignment using ref). Works that will use it **will not be checked**.
+
 ## Q1: Mine Sweeper
 
 In this question you will need to write simulator for the famous game "Mine Sweeper". 
