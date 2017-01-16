@@ -266,7 +266,7 @@ val parseLambda = fn : LambdaToken list -> LambdaExpr
 
 **Output**: Lambda expression
 
-**Pre-conditions**: the tokens forms legal lambda expression.
+**Pre-conditions**: the tokens form legal lambda expression.
 
 Examples:
 ```sml
