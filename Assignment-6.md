@@ -157,7 +157,7 @@ val it = false : bool
 **Signature**: 
 
 ```sml
-val revealSquares = fn : MineSweeperState * (int * int) list -> Square list list * GameStatus
+val revealSquare = fn : MineSweeperState * (int * int) -> MineSweeperState
 ```
 **Input**: mineSweeperState (i.e. a pair of grid and status); move - the position the player chose to reveal.
 
