@@ -120,7 +120,7 @@ R = [[a, c], [b, d]].
 
 ## Additional Questions
 
-The following questions are not mandatory, and are just for your own practice. You will not be graded on these questions.
+The following questions are **not mandatory**, and are just for your own practice. You **will not** be graded on these questions (i.e. these are not bonus questions).
 
 ### Q5: tupleOccurrences
 
@@ -136,6 +136,35 @@ true.
 true.
 ?- tupleOccurrences(t(1,2), 3,[1,t(x,y),t(2,2),t(1,2),t(1,1),t(2,1)]).
 false.
+```
+### Q6: hasPath
+
+Consider the following matrix (left bottom has coordinated of (0, 0)).
+Assume you are in cell A=(x,y), you can go from cell A, regardless to its content, to its neighbor cell B, only if B has a content of '1' (i.e. which means it accessible). The allowed movement to the neighboring cells is only axis aligned (i.e., up, down, left and right). 
+We will represent such matrices in prolog by indicating the accessible cells as facts. The fact 'accessible(x,y)' means that the cell (x,y) has content 1. If there is not fact for a cell, then its content is assumed to be 0. For example, the above matrix will be represented by:
+```prolog
+accessible(0,0).
+accessible(0,1).
+accessible(0,2).
+accessible(1,0).
+accessible(1,2).
+accessible(2,1).
+accessible(2,2).
+```
+Write a relation haspath(X,Y,TX,TY,R) which sets R=1 if there is a path from (X,Y) to (TX,TY) in the given matrix (represented by the facts), and R=0 otherwise.
+If the input is out of the matrix boundaries (either X, Y, TX, or TY are less than 0), then R should be set to 0.  
+Examples (for the above matrix):
+```prolog
+-? haspath(2,0,2,0,R).
+R=1
+-? haspath(2,0,2,1,R).
+R=1
+-? haspath(2,0,1,1,R).
+R=0
+-? haspath(2,0,2,2,R).
+R=1
+-? haspath(-2,0,12,10,R).
+R=0
 ```
 
 ## General Notes
