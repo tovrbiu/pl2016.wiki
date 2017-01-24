@@ -20,7 +20,7 @@ In this assignment you will practice in Prolog. In any of the following question
 ## Questions
 
 ### Q1: getElement
-Write a relation `getElement (L,N,R)`, where `L` is a list and `N` is an index. `getElement` sets R to the value of the element in the Nth position in the list (the counting starts from 0), and set `R` to `undefined`, if the index is out of the boundaries of the given list.
+Write a relation `getElement (L,N,R)`, where `L` is a list and `N` is an index. `getElement` sets `R` to the value of the element in the Nth position of the list (the counting starts from 0), and sets `R` to `undefined`, if the index is out of the boundaries of the given list.
 
 Examples:
 ```prolog
@@ -36,7 +36,7 @@ R = undefined
 ### Q2: sumList
 
 Write a relation `sumList(List,Result)`, such that `Result` is the sum of the elements in `List`. The sum of an
-empty list is `0`. You can assume all the elements in `List` are numbers.
+empty list is `0`. You can assume that all the elements of the `List` are numbers.
 
 Examples:
 ```prolog
@@ -129,8 +129,8 @@ The following questions are **not mandatory**, and are just for your own practic
 
 ### Q5: tupleOccurrences
 
-Write a relation tupleOccurrences(Tuple;N; List), such that it returns true for a tuple Tuple = t(a, b) a
-number N and a list List, only if the number of occurrence of t(a, b) or t(,; a) in List is at least N.
+Write a relation `tupleOccurrences(Tuple, N, List)`, such that it returns true for a tuple Tuple `= t(a, b)` a
+number `N` and a list `List`, only if the number of occurrence of `t(a, b)` or `t(b, a)` in `List` is at least `N`.
 Examples:
 ```prolog
 ?- tupleOccurrences(t(x,y), 1,[1,t(x,y),a(1,2,3),t(2,2),t(1,2),t(1,1),t(2,1)]).
