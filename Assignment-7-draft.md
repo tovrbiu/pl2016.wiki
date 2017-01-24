@@ -9,21 +9,13 @@ Due February 05, 2017 at 11pm
 <li>You must supply the following file: Ex7.pl 
 <li>See the published input/output examples. Your grade should be 100 on those. Later, when coming to
 grade you, we will use a different, larger and much more vicious test files.
-<li>You may consult others (friends, internet, etc...) but copying or communal work is forbidden. Please
-do not plagiaries. We make all effort to catch such cases.
+<li>You may consult others (friends, internet, etc...) but copying (including from the internet) or communal work is forbidden. Please do not plagiaries. We make all effort to catch such cases.
 <li>At the head of your file, add a remark with your: name, ID, group, user-name
 </blockquote>
 
 ## Introduction
 
 In this assignment you will practice in Prolog. In any of the following questions, when coming to test your code, you can assume that a legal query will be used.
-
-> **Using Cut** (refer also to the first note on the 'General Notes' section): 
-
->You may want to use cut (`!`) for some of the relations in this assignment. In all the mandatory questions of this assignment, cut helps you to prevent unwanted additional results, i.e. your first result is the correct result, however if user asks for more results (using `;`), due to Prolog backtracking, your relation may produce additional wrong results. You can design your relation to overcome this issue without cut, but my suggestion is to keep it as it is (i.e. you relation may return additional wrong results) for the meanwhile until next week, where will have a lesson that will be dedicated to Prolog's cut (and then the fix for this issue will be simply adding `!` where needed). 
-
->For the non-mandatory questions, I suggest to wait with implementing them until next lesson.
-
 
 ## Questions
 
@@ -182,9 +174,16 @@ R=0
 
 ## General Notes
 
-1. Notice that all the relations you need to implement in this assignment find, at most, a single solution.
-Don't forget to use cut where appropriate.
-2. The output is handled by Prolog/Tests, so don't write any output.
-3. You are allowed to use only the following built-in relations: length, member, not, append and reverse.
+Notice that all the relations you need to implement in this assignment find, at most, a single solution.
+> **A note about Cut**: 
+
+>You may want to use cut (`!`) for some of the relations in this assignment. In all the mandatory questions of this assignment, cut helps you to prevent unwanted additional results, i.e. your first result is the correct result, however if the user asks for more results (using `;`), due to Prolog backtracking, your relation may produce additional wrong results. You can design your relation to overcome this issue without cut, but my suggestion is to keep it as it is (i.e. your relation may return additional wrong results) for the meanwhile until next week, which will have a dedicated lesson on Prolog's cut (and then the fix for this issue will be simply adding `!` where needed). 
+
+>Regarding non-mandatory questions, the cut seems more essential for these questions, so I suggest to wait with the implementation of them until the next lesson.
+
+Other Notes:
+
+1. The output is handled by Prolog/Tests, so don't write any output.
+2. You are allowed to use only the following built-in relations: length, member, not, append and reverse.
 For example, if you want to use sort you must implement it by yourself. Also, use of any external software
 (that writes your code) is not allowed.
