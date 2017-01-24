@@ -109,7 +109,7 @@ R = [a, 12, x].
 false.
 ```
 
-Hint: use `takeFirst` and `dropFirst`.
+>Hint: use `takeFirst` and `dropFirst`.
 
 D)
 Write a relation `transpose(M, Result)`, such that `M` is a list of lists (a matrix), and `Result` is the transpose matrix of `M`. You can assume `M` is a legal `N x N` square matrix (`N>0`)).
@@ -146,7 +146,13 @@ false.
 
 Consider the following matrix (left bottom has coordinated of `(0, 0)`).
 
-Assume you are in cell `A=(x,y)`, you can go from cell `A,` regardless to its content, to its neighbor cell `B`, only if `B` has a content of `1` (i.e. which means it accessible). The allowed movement to the neighboring cells is only axis aligned (i.e., up, down, left and right). 
+
+|1|1|1|
+| --- | --- | --- | 
+|**1**| **0** | **1** | 
+|**1**| **1** | **0** |
+
+Assume you are in cell `A=(x,y)`, you can go from cell `A,` **regardless** to its content, to its neighbor cell `B`, only if `B` has a content of `1` (i.e. which means it accessible). The allowed movement to the neighboring cells is only axis aligned (i.e., up, down, left and right). 
 
 We will represent such matrices in Prolog by indicating the accessible cells as facts. The fact `accessible(x,y)` means that the cell `(x,y)` has content `1`. If there is not fact for a cell, then its content is assumed to be `0`. For example, the above matrix will be represented by:
 ```prolog
@@ -177,7 +183,7 @@ R=0
 ## General Notes
 
 Notice that all the relations you need to implement in this assignment find, at most, a single solution.
-> **A note about Cut**: 
+> **A note about 'cut'**: 
 
 >You may want to use cut (`!`) for some of the relations in this assignment. In all the mandatory questions of this assignment, cut helps you to prevent unwanted additional results, i.e. your first result is the correct result, however if the user asks for more results (using `;`), due to Prolog backtracking, your relation may produce additional wrong results. You can design your relation to overcome this issue without cut, but my suggestion is to keep it as it is (i.e. your relation may return additional wrong results) for the meanwhile until next week, which will have a dedicated lesson on Prolog's cut (and then the fix for this issue will be simply adding `!` where needed). 
 
