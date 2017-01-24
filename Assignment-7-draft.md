@@ -16,12 +16,17 @@ do not plagiaries. We make all effort to catch such cases.
 
 ## Introduction
 
-In this assignment you will practice in Prolog. In any of the following questions, when coming to test your code, a legal query will be used.
+In this assignment you will practice in Prolog. In any of the following questions, when coming to test your code, you can assume that a legal query will be used.
+
+> Using Cut (refer also to the first note on the 'General Notes' section): 
+You may want to use cut (`!`) for some of the relations in this assignment. In all the mandatory questions of this assignment, cut helps you to prevent unwanted additional results (i.e. your first result is the correct answer, however if user asks more solutions, due to Prolog backtracking, your relation may produce additional wrong answers). You can design your relation to overcome this issue without cut, but my suggestion is to keep it as it is (i.e. you relation may return additional wrong results) until next week, where will have a lesson that will be dedicated to Prolog's cut (and then the fix will be simply adding `!` where needed). For the non-mandatory questions, I suggest to wait with implementing them until next lesson.
+
 
 ## Questions
 
 ### Q1: getElement
-Write a relation `getElement (L,N,R)`, where `L` is a list and `N` is an index. `getElement` sets R to the value of the element in the Nth position in the list (the counting starts from 0), and set R=undefined, if the index is out of the boundaries of the given list.
+Write a relation `getElement (L,N,R)`, where `L` is a list and `N` is an index. `getElement` sets R to the value of the element in the Nth position in the list (the counting starts from 0), and set `R` to `undefined`, if the index is out of the boundaries of the given list.
+
 Examples:
 ```prolog
 ?- getElement([45,12,3],1, R).
@@ -35,8 +40,9 @@ R = undefined
 ```
 ### Q2: sumList
 
-Write a relation `sumList(List,Result)`, such that Result is the sum of the elements in List. The sum of an
-empty list is 0. You can assume all the elements in List are numbers.
+Write a relation `sumList(List,Result)`, such that `Result` is the sum of the elements in `List`. The sum of an
+empty list is `0`. You can assume all the elements in `List` are numbers.
+
 Examples:
 ```prolog
 ?- sumList([1,2,3],R).
@@ -49,7 +55,8 @@ R = 0.
 
 ### Q3: pairs
 
-Write a relation `pairs(LS,R)`. `LS` is a list. `R` is set to be a list that contains all pairs from `L` (for the order of the pairs in the result list, see the examples). `R` is set to `[]`, if the list contains less than two elements.
+Write a relation `pairs(LS,R)`. `LS` is a list. `R` is set to be the list that contains all pairs from `L` (for the order of the pairs in the result list, see the examples). if `LS` contains less than two elements, then `R` is set to `[]`.
+
 Examples:
 ```prolog
 ?- pairs([1,2,3,4,5], R).
@@ -65,7 +72,7 @@ R=[]
 ### Q4: transpose
 
 A)
-Write a relation `takeFirst(LSS,Result)`, such that `LSS` is a list of lists and `Result` is a list that its ith element is the first element of the ith list in `LSS`.
+Write a relation `takeFirst(LSS,Result)`, such that `LSS` is a list of lists and `Result` is a list, such that its ith element is the first element of the ith list in `LSS`.
 ```prolog
 ?- takeFirst([[1,2,3],[4,5,6],[7,8,9]],R).
 R = [1, 4, 7]. % feedback
@@ -86,10 +93,11 @@ R = [[2, 3], [], [8, y, z]].
 false.
 ```
 
-Notice you should implement this relation almost exactly as in (A), the purpose of the relation is to ease the implementation of the next relation you need to write.
+Notice you should implement this relation almost exactly as in (A); the purpose of the relation is to ease the implementation of the next relation you'll need to write.
 
 C)
-Write a relation `selectCol(LSS,N,Result)`, such that `LSS` is a list of lists, `N` is an index, and `Result` is a list that its elements is the Nth element of each list in `LSS`. Note: here, counting starts from `1`, not `0`.
+Write a relation `selectCol(LSS,N,Result)`, such that `LSS` is a list of lists, `N` is an index, and `Result` is a list that its elements is the Nth element of each list in `LSS`. 
+> Note: the counting here starts from `1`, not `0`.
 
 ```prolog
 ?- selectCol([[1,2,3],[4,5,6],[7,8,9]],1,R).
