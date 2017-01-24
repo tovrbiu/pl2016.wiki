@@ -16,24 +16,26 @@ do not plagiaries. We make all effort to catch such cases.
 
 ## Introduction
 
-In this assignment you will practice in Prolog.   
+In this assignment you will practice in Prolog. In any of the following questions, when coming to test your code, a legal query will be used.
 
 ## Questions
 
 ### Q1: getElement
-Write a relation getElement (L,N,R), where L is a list and N is an index. getElement sets R to the value of the element in the Nth position (first index is 0) in the list, and set R=undefined, if the index is out of the boundaries of the given list.
+Write a relation `getElement (L,N,R)`, where `L` is a list and `N` is an index. `getElement` sets R to the value of the element in the Nth position in the list (the counting starts from 0), and set R=undefined, if the index is out of the boundaries of the given list.
 Examples:
 ```prolog
-?- getElement ([45,12,3],1, R).
-R=12 % feedback
-?- getElement ([45,12,3],0, R).
-R=45
+?- getElement([45,12,3],1, R).
+R = 12 % feedback
+?- getElement([45,12,3],0, R).
+R = 45
+?- getElement([1,b(1),c],2, R).
+R = c
 ?- getElement([45,12,3],-2, R).
-R=undefined
+R = undefined
 ```
 ### Q2: sumList
 
-Write a relation sumList(List,Result), such that Result is the sum of the elements in List. The sum of an
+Write a relation `sumList(List,Result)`, such that Result is the sum of the elements in List. The sum of an
 empty list is 0. You can assume all the elements in List are numbers.
 Examples:
 ```prolog
@@ -47,16 +49,16 @@ R = 0.
 
 ### Q3: pairs
 
-Write a relation pairs (LS,R). LS is a list. R is set to be a list that contains all pairs from L (for the order of the pairs in the result list, see the examples). R is set to [], if the list contains less than two elements.
+Write a relation `pairs(LS,R)`. `LS` is a list. `R` is set to be a list that contains all pairs from `L` (for the order of the pairs in the result list, see the examples). `R` is set to `[]`, if the list contains less than two elements.
 Examples:
 ```prolog
-?- pairs ([1,2,3,4,5], R).
+?- pairs([1,2,3,4,5], R).
 R = [[1,2],[1,3],[1,4],[1,5],[2,3],[2,4],[2,5],[3,4],[3,5],[4,5]]. % feedback
-?- pairs ([a,b,c], R).
+?- pairs([a,b,c], R).
 R = [[a, b], [a, c], [b, c]]
-?- pairs ([1],R).
+?- pairs([1],R).
 R=[]
-?- pairs ([[]],R).
+?- pairs([[]],R).
 R=[]
 ```
 
