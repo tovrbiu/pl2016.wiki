@@ -18,8 +18,11 @@ do not plagiaries. We make all effort to catch such cases.
 
 In this assignment you will practice in Prolog. In any of the following questions, when coming to test your code, you can assume that a legal query will be used.
 
-> Using Cut (refer also to the first note on the 'General Notes' section): 
-You may want to use cut (`!`) for some of the relations in this assignment. In all the mandatory questions of this assignment, cut helps you to prevent unwanted additional results (i.e. your first result is the correct answer, however if user asks more solutions, due to Prolog backtracking, your relation may produce additional wrong answers). You can design your relation to overcome this issue without cut, but my suggestion is to keep it as it is (i.e. you relation may return additional wrong results) until next week, where will have a lesson that will be dedicated to Prolog's cut (and then the fix will be simply adding `!` where needed). For the non-mandatory questions, I suggest to wait with implementing them until next lesson.
+> **Using Cut** (refer also to the first note on the 'General Notes' section): 
+
+>You may want to use cut (`!`) for some of the relations in this assignment. In all the mandatory questions of this assignment, cut helps you to prevent unwanted additional results, i.e. your first result is the correct result, however if user asks for more results (using `;`), due to Prolog backtracking, your relation may produce additional wrong results. You can design your relation to overcome this issue without cut, but my suggestion is to keep it as it is (i.e. you relation may return additional wrong results) for the meanwhile until next week, where will have a lesson that will be dedicated to Prolog's cut (and then the fix for this issue will be simply adding `!` where needed). 
+
+>For the non-mandatory questions, I suggest to wait with implementing them until next lesson.
 
 
 ## Questions
