@@ -60,7 +60,7 @@ The game status at any stage can either be on-going, success (player won) or fai
 ```sml
 datatype GameStatus = OnGoing | Success | Failure; 
 ```
-The state of the game is a pair, comprise of the grid (which is two dimensional array of squares, represented as list of lists) and the status of the game. Thus, the data type for mine sweeper is:
+The state of the game is a pair, comprise of the grid (which is a two dimensional array of squares, represented as a list of lists) and the status of the game. Thus, the data type for mine sweeper is:
 ```sml
 type MineSweeperState = (Square list list * GameStatus);
 ```
